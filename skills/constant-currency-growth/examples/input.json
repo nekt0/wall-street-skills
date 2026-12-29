@@ -1,0 +1,18 @@
+{
+  "prior_local": [
+    100,
+    50
+  ],
+  "current_local": [
+    110,
+    55
+  ],
+  "prior_fx": [
+    1,
+    2
+  ],
+  "current_fx": [
+    1,
+    1.8
+  ]
+}

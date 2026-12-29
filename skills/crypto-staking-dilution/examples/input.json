@@ -1,0 +1,16 @@
+{
+  "starting_units": 100,
+  "gross_rates": [
+    0.1,
+    0.1
+  ],
+  "supply_growth": [
+    0.05,
+    0.04
+  ],
+  "commission": 0.1,
+  "unit_losses": [
+    0,
+    1
+  ]
+}

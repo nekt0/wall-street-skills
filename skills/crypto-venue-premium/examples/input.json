@@ -1,0 +1,11 @@
+{
+  "quantity": 10,
+  "entry_ask": 100,
+  "exit_bid": 105,
+  "entry_fx": 1,
+  "exit_fx": 1,
+  "entry_bps": 10,
+  "exit_bps": 20,
+  "withdraw_units": 0.1,
+  "cash_cost": 2
+}

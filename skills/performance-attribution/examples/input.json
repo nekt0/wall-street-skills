@@ -1,0 +1,18 @@
+{
+  "weights": [
+    0.6,
+    0.4
+  ],
+  "benchmark_weights": [
+    0.5,
+    0.5
+  ],
+  "returns": [
+    0.12,
+    0.04
+  ],
+  "benchmark_returns": [
+    0.1,
+    0.05
+  ]
+}

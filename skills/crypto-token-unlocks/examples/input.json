@@ -1,0 +1,16 @@
+{
+  "starting_float": 1000,
+  "allocations": [
+    300,
+    200
+  ],
+  "first_months": [
+    1,
+    3
+  ],
+  "tranches": [
+    3,
+    2
+  ],
+  "months": 4
+}

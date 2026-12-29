@@ -1,0 +1,11 @@
+{
+  "values": [
+    0,
+    0.1,
+    0.2
+  ],
+  "block": 1,
+  "draws": 1000,
+  "confidence": 0.99,
+  "seed": 7
+}

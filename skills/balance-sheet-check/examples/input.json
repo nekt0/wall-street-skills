@@ -1,0 +1,9 @@
+{
+  "assets": 500,
+  "liabilities": 300,
+  "equity": 199,
+  "current_assets": 180,
+  "current_liabilities": 100,
+  "quick_assets": 120,
+  "tolerance": 0.5
+}

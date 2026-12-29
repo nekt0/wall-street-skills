@@ -1,0 +1,7 @@
+{
+  "price": 50,
+  "variable_cost": 30,
+  "fixed_cost": 1000,
+  "units": 80,
+  "target_profit": 401
+}

@@ -1,0 +1,14 @@
+{
+  "division_ebitda": [
+    50,
+    30
+  ],
+  "multiples": [
+    6,
+    10
+  ],
+  "central_cost": 10,
+  "overhead_multiple": 8,
+  "net_debt": 120,
+  "shares": 20
+}

@@ -1,0 +1,502 @@
+{
+  "factor-regression": {
+    "category": "quant",
+    "title": "Single-factor attribution",
+    "description": "Estimate an asset’s beta, per-period alpha, residual volatility and explained variance against one aligned return factor."
+  },
+  "rolling-zscore": {
+    "category": "quant",
+    "title": "Out-of-sample z-score",
+    "description": "Flag unusual observations in a time series by comparing each value strictly against the preceding window."
+  },
+  "skip-momentum": {
+    "category": "quant",
+    "title": "Momentum with a skip period",
+    "description": "Separate earlier price momentum from the most recent return by excluding a specified number of trailing periods."
+  },
+  "moving-average-backtest": {
+    "category": "quant",
+    "title": "Next-open trend backtest",
+    "description": "Backtest a long-or-cash close versus moving average rule with next-open fills, fees on both sides and a buy-and-hold comparison."
+  },
+  "walk-forward-split": {
+    "category": "quant",
+    "title": "Walk-forward validation folds",
+    "description": "Generate chronological expanding training windows and disjoint test windows with a gap to reduce label overlap."
+  },
+  "quantile-spread": {
+    "category": "quant",
+    "title": "Cross-sectional tail spread",
+    "description": "Compare equal-weight forward returns for assets with the highest and lowest signal scores on one formation date."
+  },
+  "rank-ic": {
+    "category": "quant",
+    "title": "Rank information coefficient",
+    "description": "Measure how well one cross-sectional factor ranking agrees with forward returns using Spearman correlation with average tie ranks."
+  },
+  "return-autocorrelation": {
+    "category": "quant",
+    "title": "Lagged return dependence",
+    "description": "Estimate the autocorrelation function of a return series and identify the strongest absolute lag in a specified range."
+  },
+  "rolling-volatility": {
+    "category": "quant",
+    "title": "Rolling realized volatility",
+    "description": "Build a rolling annualized return-volatility series and place the latest estimate in its own historical distribution."
+  },
+  "max-drawdown": {
+    "category": "quant",
+    "title": "Drawdown and recovery",
+    "description": "Locate the largest peak-to-trough decline on an equity curve and measure the recovery time and outstanding drawdown."
+  },
+  "event-study": {
+    "category": "quant",
+    "title": "Market-adjusted event study",
+    "description": "Measure cumulative abnormal return and buy-and-hold abnormal return around one dated earnings release or market event."
+  },
+  "pairs-hedge": {
+    "category": "quant",
+    "title": "Pairs spread calibration",
+    "description": "Fit a two-asset price hedge on a calibration sample and score a held-out price pair against the historical spread."
+  },
+  "reversion-half-life": {
+    "category": "quant",
+    "title": "Mean-reversion half-life",
+    "description": "Estimate AR(1) persistence, equilibrium and shock half-life for a spread, including oscillating and nonstationary cases."
+  },
+  "hac-mean": {
+    "category": "quant",
+    "title": "Newey–West mean uncertainty",
+    "description": "Measure uncertainty in average returns or factor spreads with a Bartlett-weighted autocorrelation-robust standard error."
+  },
+  "bootstrap-mean": {
+    "category": "quant",
+    "title": "Block bootstrap for the mean",
+    "description": "Estimate a percentile confidence interval for the mean of a return or signal series with reproducible circular block resampling."
+  },
+  "factor-neutralization": {
+    "category": "quant",
+    "title": "Sector-neutral signals",
+    "description": "Remove industry or sector means from cross-sectional scores and identify groups where neutralization eliminates every signal."
+  },
+  "volatility-target": {
+    "category": "quant",
+    "title": "Volatility targeting replay",
+    "description": "Replay a capped inverse-volatility exposure rule using previously available forecasts and subsequent realized returns."
+  },
+  "regime-transitions": {
+    "category": "quant",
+    "title": "Market regime transitions",
+    "description": "Measure observed down, flat and up return-state transitions and the frequency of consecutive same-state observations."
+  },
+  "multiple-testing": {
+    "category": "quant",
+    "title": "False discovery control",
+    "description": "Adjust p-values from a family of trading signal tests using the Benjamini–Hochberg procedure and compare discoveries with raw screening."
+  },
+  "point-in-time-join": {
+    "category": "quant",
+    "title": "Point-in-time data alignment",
+    "description": "Attach only previously released data to decision times and flag stale or unavailable values before running a backtest."
+  },
+  "historical-var": {
+    "category": "risk",
+    "title": "Historical value at risk",
+    "description": "Measure an empirical portfolio-loss quantile from observed returns, including how many historical losses strictly exceeded the cutoff."
+  },
+  "expected-shortfall": {
+    "category": "risk",
+    "title": "Historical expected shortfall",
+    "description": "Average the worst empirical portfolio losses over an exact tail probability, including fractional weight on a boundary observation."
+  },
+  "parametric-var": {
+    "category": "risk",
+    "title": "Gaussian value at risk",
+    "description": "Estimate normal-model value at risk and tail mean across a specified horizon from a single-period return mean and volatility."
+  },
+  "stress-test": {
+    "category": "risk",
+    "title": "Portfolio shock attribution",
+    "description": "Apply a simultaneous price shock to signed portfolio exposures and identify the positions that amplify or offset the modeled loss."
+  },
+  "monte-carlo-loss": {
+    "category": "risk",
+    "title": "Simulated terminal loss",
+    "description": "Simulate terminal portfolio losses under a seeded lognormal model and compare simulated loss probability and expected wealth with analytical benchmarks."
+  },
+  "execution-vwap": {
+    "category": "trading",
+    "title": "Execution vs Market VWAP",
+    "description": "Compare a buy or sell program with market VWAP over the same window. Use for post-trade execution review when both prints and fills are available."
+  },
+  "implementation-shortfall": {
+    "category": "trading",
+    "title": "Implementation Shortfall",
+    "description": "Break an order's total cost into decision delay, execution slippage, missed quantity and fees. Use with a completed or partially filled order and a final valuation mark."
+  },
+  "spread-audit": {
+    "category": "trading",
+    "title": "Quoted and Effective Spread Audit",
+    "description": "Audit fill quality against prevailing quotes for a single order side. Use when each execution has a synchronized bid and ask."
+  },
+  "book-sweep": {
+    "category": "trading",
+    "title": "Order Book Sweep",
+    "description": "Replay how a hypothetical marketable limit order consumes displayed depth. Use to inspect partial fills, average price and book impact against the best level."
+  },
+  "trade-expectancy": {
+    "category": "trading",
+    "title": "Trade Log Expectancy",
+    "description": "Evaluate a series of completed trades in cash and initial risk units. Use to separate hit rate, payoff asymmetry, fees and consecutive losses."
+  },
+  "round-trip-costs": {
+    "category": "trading",
+    "title": "Round-Trip Break-Even Price",
+    "description": "Solve the break-even exit for a cash long after per-side commissions and fixed ticket charges. Use to reconcile a closed position to its actual net return."
+  },
+  "paper-ledger": {
+    "category": "trading",
+    "title": "Paper Trading Ledger",
+    "description": "Rebuild a long-only cash account from chronological whole-share fills. Use to reconcile cash, inventory and realized versus unrealized P&L under moving-average cost."
+  },
+  "session-attribution": {
+    "category": "trading",
+    "title": "Overnight vs Intraday Attribution",
+    "description": "Split a price path into overnight gaps and intraday moves. Use to quantify when a continuously held position gained or lost value."
+  },
+  "wilder-atr": {
+    "category": "trading",
+    "title": "Wilder Average True Range",
+    "description": "Measure gap-aware trading ranges from high, low and close bars. Use for a Wilder-smoothed ATR path with explicit warm-up."
+  },
+  "breakout-audit": {
+    "category": "trading",
+    "title": "Breakout Follow-Through",
+    "description": "Check how often prior-channel breaks were followed by continuation. Use for close-to-close event studies of upside and downside breaks."
+  },
+  "bracket-replay": {
+    "category": "trading",
+    "title": "Stop and Target Replay",
+    "description": "Replay a long trade with a fixed stop and profit target on OHLC bars. Use to bound ambiguous exits and account for opening gaps."
+  },
+  "volume-schedule": {
+    "category": "trading",
+    "title": "Volume-Weighted Lot Schedule",
+    "description": "Construct an integer-lot paper execution schedule from forecast volume buckets. Use to audit rounding, timing and participation before simulating costs."
+  },
+  "auction-cross": {
+    "category": "trading",
+    "title": "Call Auction Clearing Price",
+    "description": "Reconstruct a simplified single-price call auction from bid and offer ladders. Use to explain matched size, imbalance and ties at the clearing price."
+  },
+  "depth-imbalance": {
+    "category": "trading",
+    "title": "Order Book Depth Imbalance",
+    "description": "Compare top-of-book pressure with cumulative depth across price levels. Use to explain when the size-weighted midpoint differs from the quoted midpoint."
+  },
+  "fill-reconciliation": {
+    "category": "trading",
+    "title": "Fill Reconciliation",
+    "description": "Compare broker fills against an internal blotter by execution ID. Use to identify missing or mismatched quantities, prices and fees for one instrument."
+  },
+  "crypto-funding": {
+    "category": "crypto",
+    "title": "Perpetual Funding Ledger",
+    "description": "Reconstruct funding transfers for a linear perpetual position across settlements. Use to reconcile changes in exposure, funding sign and trading P&L."
+  },
+  "crypto-futures-basis": {
+    "category": "crypto",
+    "title": "Crypto Futures Term Structure",
+    "description": "Compare the basis and annualized carry implied by dated crypto futures. Use to separate near-expiry premium from the calendar curve."
+  },
+  "crypto-pool-swap": {
+    "category": "crypto",
+    "title": "Constant-Product Swap Analysis",
+    "description": "Simulate an exact-input swap against a constant-product pool. Use to distinguish fee drag, curve impact and the new pool price."
+  },
+  "crypto-lp-divergence": {
+    "category": "crypto",
+    "title": "Liquidity Provider vs Holding",
+    "description": "Estimate divergence loss relative to holding both assets in a full-range 50/50 liquidity pool. Use to calculate the fee income needed to offset rebalancing."
+  },
+  "crypto-token-unlocks": {
+    "category": "crypto",
+    "title": "Token Unlock Calendar",
+    "description": "Build a monthly token unlock calendar with multiple vesting cliffs and tranche lengths. Use to monitor changes in modeled float and identify the largest unlock."
+  },
+  "crypto-venue-premium": {
+    "category": "crypto",
+    "title": "Cross-Venue Premium Audit",
+    "description": "Normalize historical token prices from two quote currencies and reconcile the displayed premium to net proceeds. Use for a retrospective transfer-cost audit."
+  },
+  "crypto-peg-monitor": {
+    "category": "crypto",
+    "title": "Stablecoin Peg Excursions",
+    "description": "Measure time outside a peg tolerance, the longest excursion and extreme deviations. Use with observed stablecoin prices and actual durations between updates."
+  },
+  "crypto-staking-dilution": {
+    "category": "crypto",
+    "title": "Staking Rewards vs Supply Growth",
+    "description": "Reconcile compounded staking rewards to ownership-share changes. Use when token count grows while the network supply and validator charges also change."
+  },
+  "crypto-token-valuation": {
+    "category": "crypto",
+    "title": "Token Float and Dilution Scenarios",
+    "description": "Compare circulating market value with fully diluted valuation and alternative float scenarios. Use to separate implied price changes from supply expansion."
+  },
+  "crypto-gas-budget": {
+    "category": "crypto",
+    "title": "Ethereum Execution Fee Budget",
+    "description": "Audit a standard Ethereum execution fee under a base fee, capped priority fee and gas limit. Use to reconcile actual gas cost with a maximum budget in ETH and fiat."
+  },
+  "balance-sheet-check": {
+    "category": "financial",
+    "title": "Balance Sheet Check",
+    "description": "Reconcile assets to liabilities and equity and quantify short-term liquidity. Use to check a balance sheet transcription before modeling."
+  },
+  "cash-flow-reconciliation": {
+    "category": "financial",
+    "title": "Cash Flow Reconciliation",
+    "description": "Trace opening cash to the reported closing balance across operating, investing, financing and translation movements. Use to isolate unmatched cash changes."
+  },
+  "earnings-quality": {
+    "category": "financial",
+    "title": "Earnings Quality Review",
+    "description": "Compare reported profit with operating cash, asset-scaled accruals and post-investment cash generation over time. Use to investigate a profit and cash divergence."
+  },
+  "cash-conversion-cycle": {
+    "category": "financial",
+    "title": "Cash Conversion Cycle",
+    "description": "Break a working capital cycle into customer collection, inventory and supplier payment days. Estimate the cash impact of one fewer collection day."
+  },
+  "dupont-roe": {
+    "category": "financial",
+    "title": "DuPont Return on Equity",
+    "description": "Decompose common shareholder ROE into margin, asset turnover and leverage. Use to explain whether returns depend on operating efficiency or financial leverage."
+  },
+  "roic-spread": {
+    "category": "financial",
+    "title": "ROIC and Economic Profit",
+    "description": "Reconcile operating income to after-tax return on invested capital and the capital charge. Use to measure the spread over a specified cost of capital."
+  },
+  "operating-profit-bridge": {
+    "category": "financial",
+    "title": "Operating Profit Bridge",
+    "description": "Explain an operating profit change through sales, gross margin and operating expense effects. Use to trace margin compression or operating leverage."
+  },
+  "segment-growth": {
+    "category": "financial",
+    "title": "Segment Revenue Attribution",
+    "description": "Attribute consolidated revenue growth to business segments and consolidation adjustments. Use to distinguish a large growth driver from a fast-growing small unit."
+  },
+  "constant-currency-growth": {
+    "category": "financial",
+    "title": "Constant Currency Growth",
+    "description": "Separate local revenue changes from currency translation effects across regions. Use when management discusses growth at constant exchange rates."
+  },
+  "eps-bridge": {
+    "category": "financial",
+    "title": "Basic EPS Bridge",
+    "description": "Separate changes in basic earnings per share into common earnings and weighted share count effects. Use to investigate apparent EPS gains after share repurchases."
+  },
+  "debt-service-coverage": {
+    "category": "financial",
+    "title": "Debt Service Coverage",
+    "description": "Test scheduled principal and interest against cash available for debt service and a minimum DSCR. Use to find the tightest payment period and cash shortfalls."
+  },
+  "retained-earnings": {
+    "category": "financial",
+    "title": "Retained Earnings Roll-Forward",
+    "description": "Tie the retained earnings movement to period profit, declared dividends and other equity adjustments. Use to find a missing distribution or restatement."
+  },
+  "deferred-revenue": {
+    "category": "financial",
+    "title": "Deferred Revenue Schedule",
+    "description": "Roll a prepaid contract liability through new deferrals and recognized revenue. Use to flag impossible releases and reconcile an ending deferred revenue balance."
+  },
+  "break-even-volume": {
+    "category": "financial",
+    "title": "Break-Even and Target Volume",
+    "description": "Model unit contribution, break-even volume, safety margin and units needed to hit an operating profit target. Use for single-product cost-volume planning."
+  },
+  "fixed-asset-bridge": {
+    "category": "financial",
+    "title": "Fixed Asset Roll-Forward",
+    "description": "Rebuild net property, plant and equipment from additions, depreciation, disposals and impairments. Use to explain the gap between additions and cash capex."
+  },
+  "dcf-valuation": {
+    "category": "banking",
+    "title": "Discounted Cash Flow Valuation",
+    "description": "Value an operating business from annual unlevered cash flows using a terminal growth model. Use to test how WACC and net debt affect an implied per-share value."
+  },
+  "cost-of-capital": {
+    "category": "banking",
+    "title": "Weighted Cost of Capital",
+    "description": "Estimate the weighted average cost of capital from market financing weights, CAPM equity cost and an after-tax borrowing rate. Use to document assumptions behind an FCFF discount rate."
+  },
+  "trading-comparables": {
+    "category": "banking",
+    "title": "Peer Multiple Valuation",
+    "description": "Build a peer EV to EBITDA valuation range with transparent exclusions. Use for a relative valuation from aligned peer and target operating earnings."
+  },
+  "enterprise-equity-bridge": {
+    "category": "banking",
+    "title": "Enterprise to Equity Bridge",
+    "description": "Reconcile consolidated enterprise value to common equity and diluted value per share. Use to quantify debt, preferred claims, minority interests and excess cash adjustments."
+  },
+  "merger-accretion": {
+    "category": "banking",
+    "title": "Merger EPS Accretion",
+    "description": "Model the full-year earnings per share effect of a debt and stock financed acquisition. Use to solve for pretax synergies required for EPS neutrality."
+  },
+  "lbo-returns": {
+    "category": "banking",
+    "title": "Leveraged Buyout Returns",
+    "description": "Model a sponsor equity investment, annual debt paydown and exit proceeds. Use to separate EBITDA growth, exit multiple changes and debt reduction in a simplified LBO."
+  },
+  "project-npv": {
+    "category": "banking",
+    "title": "Project NPV and Payback",
+    "description": "Discount a conventional investment project and solve for its internal rate of return and discounted payback. Use for a single initial outlay followed by annual inflows."
+  },
+  "ipo-proceeds": {
+    "category": "banking",
+    "title": "IPO Proceeds and Dilution",
+    "description": "Separate cash raised by the issuer from shares sold by existing owners in an offering. Use to estimate net proceeds, ownership dilution and post-offer equity capitalization."
+  },
+  "purchase-price-allocation": {
+    "category": "banking",
+    "title": "Purchase Price Allocation",
+    "description": "Build a simplified full acquisition bridge from identifiable net book assets to fair value and residual goodwill. Use to test the effect of taxable asset step-ups on the opening balance sheet."
+  },
+  "sum-of-parts": {
+    "category": "banking",
+    "title": "Sum of the Parts Valuation",
+    "description": "Value business units at separate operating multiples and reconcile the group equity residual. Use for multi-division businesses with different earnings profiles and central overhead."
+  },
+  "position-sizing": {
+    "category": "risk",
+    "title": "Position sizing under a loss budget",
+    "description": "Model a proposed long or short trade against a cash risk budget, a stop, round-trip costs and a gross exposure cap. Use for scenario sizing in whole lots."
+  },
+  "bond-duration": {
+    "category": "risk",
+    "title": "Bond duration and repricing",
+    "description": "Price a fixed-rate bullet bond on a coupon date and estimate interest rate risk using Macaulay duration, modified duration, DV01 and exact shock repricing."
+  },
+  "option-greeks": {
+    "category": "risk",
+    "title": "European option Greeks",
+    "description": "Value a European call or put and measure spot, volatility, time and rate sensitivities under the Black–Scholes–Merton model with continuous yield."
+  },
+  "margin-cushion": {
+    "category": "risk",
+    "title": "Margin account cushion",
+    "description": "Measure a long margin account's equity, maintenance excess, modeled call threshold and funding deficit after a price shock."
+  },
+  "liquidity-horizon": {
+    "category": "risk",
+    "title": "Liquidation timeline",
+    "description": "Estimate how many sessions a hypothetical sale needs under a volume participation cap and a stressed volume haircut."
+  },
+  "portfolio-returns": {
+    "category": "portfolio",
+    "title": "Rebalanced and drifting portfolios",
+    "description": "Compare a fixed-weight rebalanced portfolio with buy-and-hold on the same asset return panel. Show cumulative wealth, ending weights and one-way turnover."
+  },
+  "rebalance-plan": {
+    "category": "portfolio",
+    "title": "Cash-aware rebalancing",
+    "description": "Translate current holding values and an external cash flow into the purchases or sales needed to reach a target mix."
+  },
+  "risk-contribution": {
+    "category": "portfolio",
+    "title": "Asset risk contributions",
+    "description": "Decompose historical portfolio volatility into signed asset contributions using aligned returns. Use to see which holdings dominate realized risk."
+  },
+  "portfolio-concentration": {
+    "category": "portfolio",
+    "title": "Portfolio concentration",
+    "description": "Audit concentration across nonnegative holding values. Compute top exposures, Herfindahl concentration and the effective number of holdings."
+  },
+  "performance-attribution": {
+    "category": "portfolio",
+    "title": "Brinson performance attribution",
+    "description": "Explain a portfolio's one-period excess return by sector allocation, selection and interaction versus its benchmark."
+  },
+  "tracking-error": {
+    "category": "portfolio",
+    "title": "Benchmark tracking error",
+    "description": "Measure active return consistency, annualized tracking error, information ratio and benchmark hit rate from matched return histories."
+  },
+  "minimum-variance": {
+    "category": "portfolio",
+    "title": "Two-asset minimum variance",
+    "description": "Find the lowest-volatility long-only mix of two assets under a specified correlation and compare it with a 50/50 allocation."
+  },
+  "time-weighted-return": {
+    "category": "portfolio",
+    "title": "Time-weighted performance",
+    "description": "Separate investment performance from deposits and withdrawals using subperiod valuations and end-of-period external cash flows."
+  },
+  "dated-irr": {
+    "category": "portfolio",
+    "title": "Money-weighted return on dated flows",
+    "description": "Calculate an annual money-weighted return for irregular contributions followed by distributions using actual days and a 365-day denominator."
+  },
+  "dividend-calendar": {
+    "category": "portfolio",
+    "title": "Dividend cash calendar",
+    "description": "Group scheduled dividends by payment month. Estimate gross income, withholding and net cash from per-event eligible shares."
+  },
+  "sec-facts": {
+    "category": "market",
+    "title": "Point-in-time SEC facts",
+    "description": "Extract the latest disclosed value of an exact XBRL period and unit from a saved SEC Company Facts JSON as of a filing date. Use to check restatements or avoid future data."
+  },
+  "ownership-changes": {
+    "category": "market",
+    "title": "Institutional holdings changes",
+    "description": "Compare two normalized 13F-style snapshots from one manager. Separate new, exited, increased and reduced reported positions by security ID."
+  },
+  "filing-diff": {
+    "category": "market",
+    "title": "Disclosure change review",
+    "description": "Compare corresponding filing sections paragraph by paragraph and surface added or removed text for a human reviewer."
+  },
+  "earnings-surprise": {
+    "category": "market",
+    "title": "Earnings surprise decomposition",
+    "description": "Compare reported versus consensus revenue and EPS, including negative EPS estimates, and describe a mixed earnings release."
+  },
+  "guidance-revision": {
+    "category": "market",
+    "title": "Guidance range revisions",
+    "description": "Compare old and new management guidance ranges for the same horizon. Quantify midpoint revisions, change in width and consensus position."
+  },
+  "estimate-revisions": {
+    "category": "market",
+    "title": "Analyst estimate revisions",
+    "description": "Measure revision breadth and forecast dispersion in a matched analyst panel for one company, metric and horizon."
+  },
+  "yield-curve": {
+    "category": "market",
+    "title": "Yield curve shifts",
+    "description": "Measure 2-year, 5-year and 10-year rate moves, the 2s10s slope and the 2s5s10s butterfly across two snapshots."
+  },
+  "sector-rotation": {
+    "category": "market",
+    "title": "Sector leadership changes",
+    "description": "Rank sector returns versus a common benchmark over two consecutive intervals and identify leadership changes with average ranks for ties."
+  },
+  "market-breadth": {
+    "category": "market",
+    "title": "Market breadth and volume",
+    "description": "Compare advance-decline breadth with the direction of traded volume across a supplied universe of securities."
+  },
+  "fx-translation": {
+    "category": "market",
+    "title": "Foreign currency return bridge",
+    "description": "Separate an unhedged foreign asset's home-currency return into local asset performance, FX movement and the interaction term."
+  }
+}

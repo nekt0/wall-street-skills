@@ -1,0 +1,60 @@
+[
+  {
+    "skill": "segment-growth",
+    "input": {
+      "prior": [298085, 85200],
+      "current": [294866, 96169],
+      "adjustments": [0, 0],
+      "reported": [383285, 391035]
+    }
+  },
+  {
+    "skill": "operating-profit-bridge",
+    "input": {
+      "sales": [383285, 391035],
+      "cogs": [214137, 210352],
+      "opex": [54847, 57467]
+    }
+  },
+  {
+    "skill": "eps-bridge",
+    "input": {
+      "common_income": [96995, 93736],
+      "weighted_shares": [15744.231, 15343.783]
+    }
+  },
+  {
+    "skill": "dupont-roe",
+    "input": {
+      "sales": 391035,
+      "common_income": 93736,
+      "assets": [352583, 364980],
+      "common_equity": [62146, 56950]
+    }
+  },
+  {
+    "skill": "balance-sheet-check",
+    "input": {
+      "assets": 364980,
+      "liabilities": 308030,
+      "equity": 56950,
+      "current_assets": 152987,
+      "current_liabilities": 176392,
+      "quick_assets": 98581,
+      "tolerance": 0.5
+    }
+  },
+  {
+    "skill": "cash-flow-reconciliation",
+    "input": {
+      "opening": 30737,
+      "operating": 118254,
+      "investing": 2935,
+      "financing": -121983,
+      "fx": 0,
+      "other": 0,
+      "closing": 29943,
+      "tolerance": 0.5
+    }
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "opening": 75,
+  "operating": 95,
+  "investing": -65,
+  "financing": -20,
+  "fx": -3,
+  "other": 0,
+  "closing": 84,
+  "tolerance": 0.1
+}

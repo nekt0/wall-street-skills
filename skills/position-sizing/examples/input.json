@@ -1,0 +1,9 @@
+{
+  "side": "long",
+  "entry": 100,
+  "stop": 96,
+  "risk_cash": 1050,
+  "max_notional": 30000,
+  "cost_per_unit": 0.2,
+  "lot": 10
+}

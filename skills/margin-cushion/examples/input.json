@@ -1,0 +1,7 @@
+{
+  "shares": 100,
+  "price": 80,
+  "loan": 3000,
+  "maintenance": 0.25,
+  "shock": -0.6
+}

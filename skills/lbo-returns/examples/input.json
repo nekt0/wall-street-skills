@@ -1,0 +1,13 @@
+{
+  "entry_ebitda": 150,
+  "entry_multiple": 8,
+  "debt": 700,
+  "fees": 0,
+  "annual_cash": [
+    100,
+    120,
+    180
+  ],
+  "exit_ebitda": 180,
+  "exit_multiple": 8
+}

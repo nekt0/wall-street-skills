@@ -1,0 +1,8 @@
+{
+  "capital": 10000,
+  "annual_log_mean": 0,
+  "annual_vol": 0.2,
+  "years": 1,
+  "paths": 2000,
+  "seed": 17
+}

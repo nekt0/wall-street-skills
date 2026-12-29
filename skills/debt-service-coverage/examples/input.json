@@ -1,0 +1,18 @@
+{
+  "available_cash": [
+    150,
+    90,
+    40
+  ],
+  "principal": [
+    80,
+    80,
+    0
+  ],
+  "interest": [
+    20,
+    10,
+    0
+  ],
+  "minimum_ratio": 1.25
+}

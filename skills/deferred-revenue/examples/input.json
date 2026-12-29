@@ -1,0 +1,16 @@
+{
+  "opening": 100,
+  "deferrals": [
+    30,
+    40
+  ],
+  "released": [
+    50,
+    30
+  ],
+  "other": [
+    0,
+    -5
+  ],
+  "reported_close": 86
+}

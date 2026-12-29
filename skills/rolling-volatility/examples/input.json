@@ -1,0 +1,10 @@
+{
+  "returns": [
+    0,
+    0.02,
+    0,
+    0.04
+  ],
+  "window": 2,
+  "periods_per_year": 50
+}

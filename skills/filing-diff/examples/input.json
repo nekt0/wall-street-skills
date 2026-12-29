@@ -1,0 +1,11 @@
+{
+  "old": [
+    "Interest expense declined.",
+    "We serve 40 customers."
+  ],
+  "new": [
+    "Interest  expense declined.",
+    "We serve 30 customers.",
+    "A new covenant applies."
+  ]
+}

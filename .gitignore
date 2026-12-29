@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.agents/
+.claude/
+.ruff_cache/
+.env*
+.DS_Store
+Thumbs.db
+*.zip
+private/
+my-case.json

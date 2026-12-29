@@ -1,0 +1,2735 @@
+{
+  "factor-regression": {
+    "expected": {
+      "alpha": 0.01,
+      "beta": 2,
+      "r_squared": 1,
+      "residual_std": 0.0
+    },
+    "invalid": {
+      "asset_excess": [
+        0.1,
+        0.2,
+        0.3
+      ],
+      "factor": [
+        0,
+        0,
+        0
+      ]
+    },
+    "variation": {
+      "path": [
+        "asset_excess",
+        0
+      ],
+      "value": -0.031100000000000003
+    }
+  },
+  "rolling-zscore": {
+    "expected": {
+      "latest_z": 3.0,
+      "latest_reference_mean": 2.0,
+      "flagged_indices": [
+        3
+      ]
+    },
+    "invalid": {
+      "values": [
+        1,
+        2,
+        3
+      ],
+      "window": 3,
+      "threshold": 2
+    },
+    "variation": {
+      "path": [
+        "values",
+        0
+      ],
+      "value": 2
+    }
+  },
+  "skip-momentum": {
+    "expected": {
+      "formation_return": 0.2,
+      "skipped_return": -0.1,
+      "full_return": 0.08,
+      "end_index": 2
+    },
+    "invalid": {
+      "prices": [
+        100,
+        101,
+        102
+      ],
+      "lookback": 2,
+      "skip": 2
+    },
+    "variation": {
+      "path": [
+        "prices",
+        0
+      ],
+      "value": 101
+    }
+  },
+  "moving-average-backtest": {
+    "expected": {
+      "gross_return": 0.1,
+      "net_return": 0.0978011,
+      "round_trips": 1,
+      "bars_held": 2,
+      "buy_hold_gross": -0.02
+    },
+    "invalid": {
+      "opens": [
+        100,
+        110
+      ],
+      "closes": [
+        100,
+        110
+      ],
+      "window": 2,
+      "fee_bps": 0
+    },
+    "variation": {
+      "path": [
+        "opens",
+        2
+      ],
+      "value": 101
+    }
+  },
+  "walk-forward-split": {
+    "expected": {
+      "fold_count": 2,
+      "tested": 10,
+      "unused_tail": 2,
+      "first_test_start": 10
+    },
+    "invalid": {
+      "observations": 14,
+      "initial_train": 8,
+      "gap": 2,
+      "test_size": 5
+    },
+    "variation": {
+      "path": [
+        "observations"
+      ],
+      "value": 23
+    }
+  },
+  "quantile-spread": {
+    "expected": {
+      "high_mean": 0.04,
+      "low_mean": -0.01,
+      "spread": 0.05,
+      "high_indices": [
+        4,
+        1
+      ]
+    },
+    "invalid": {
+      "scores": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "forward_returns": [
+        0.02,
+        0,
+        0.03,
+        0.04
+      ],
+      "tail_size": 1
+    },
+    "variation": {
+      "path": [
+        "scores",
+        1
+      ],
+      "value": 0.1
+    }
+  },
+  "rank-ic": {
+    "expected": {
+      "rank_ic": 0.94868329805051,
+      "score_ranks": [
+        1.5,
+        1.5,
+        3,
+        4
+      ],
+      "score_ties": 1
+    },
+    "invalid": {
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "forward_returns": [
+        0.1,
+        0.2,
+        0.3
+      ]
+    },
+    "variation": {
+      "path": [
+        "scores",
+        0
+      ],
+      "value": 2
+    }
+  },
+  "return-autocorrelation": {
+    "expected": {
+      "acf": [
+        -0.75,
+        0.5
+      ],
+      "strongest_lag": 1,
+      "strongest_acf": -0.75
+    },
+    "invalid": {
+      "returns": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "max_lag": 1
+    },
+    "variation": {
+      "path": [
+        "returns",
+        0
+      ],
+      "value": 0.011700000000000002
+    }
+  },
+  "rolling-volatility": {
+    "expected": {
+      "annualized": [
+        0.1,
+        0.1,
+        0.2
+      ],
+      "latest": 0.2,
+      "median": 0.1,
+      "empirical_cdf": 1
+    },
+    "invalid": {
+      "returns": [
+        0.01,
+        0.02,
+        0.03
+      ],
+      "window": 1,
+      "periods_per_year": 252
+    },
+    "variation": {
+      "path": [
+        "returns",
+        0
+      ],
+      "value": 1
+    }
+  },
+  "max-drawdown": {
+    "expected": {
+      "max_drawdown": 0.25,
+      "peak_index": 1,
+      "trough_index": 2,
+      "recovered_index": 4,
+      "underwater_periods": 3,
+      "current_drawdown": 0.1
+    },
+    "invalid": {
+      "equity": [
+        100,
+        0,
+        90
+      ]
+    },
+    "variation": {
+      "path": [
+        "equity",
+        0
+      ],
+      "value": 200
+    }
+  },
+  "event-study": {
+    "expected": {
+      "car": 0.02,
+      "bhar": 0.0193,
+      "event_abnormal": 0.03,
+      "window_length": 2
+    },
+    "invalid": {
+      "asset": [
+        0.01,
+        0.02
+      ],
+      "market": [
+        0.01,
+        0
+      ],
+      "event_index": 0,
+      "before": 1,
+      "after": 0
+    },
+    "variation": {
+      "path": [
+        "asset",
+        1
+      ],
+      "value": 0.043800000000000006
+    }
+  },
+  "pairs-hedge": {
+    "expected": {
+      "hedge_units": 2,
+      "intercept": 1,
+      "latest_spread": 2,
+      "latest_z": 1.15470053837925
+    },
+    "invalid": {
+      "asset": [
+        4,
+        3,
+        8,
+        11
+      ],
+      "hedge": [
+        2,
+        2,
+        2,
+        4
+      ]
+    },
+    "variation": {
+      "path": [
+        "asset",
+        0
+      ],
+      "value": 5
+    }
+  },
+  "reversion-half-life": {
+    "expected": {
+      "phi": 0.5,
+      "intercept": 1,
+      "equilibrium": 2,
+      "half_life_periods": 1
+    },
+    "invalid": {
+      "spread": [
+        4,
+        4,
+        4,
+        8
+      ]
+    },
+    "variation": {
+      "path": [
+        "spread",
+        0
+      ],
+      "value": 11
+    }
+  },
+  "hac-mean": {
+    "expected": {
+      "mean": 0.02,
+      "hac_se": 0.0025,
+      "hac_t": 8,
+      "iid_se": 0.005
+    },
+    "invalid": {
+      "values": [
+        0.01,
+        0.02,
+        0.03
+      ],
+      "lags": 3
+    },
+    "variation": {
+      "path": [
+        "values",
+        0
+      ],
+      "value": 0.011700000000000002
+    }
+  },
+  "bootstrap-mean": {
+    "expected": {
+      "mean": 0.1,
+      "lower": 0,
+      "upper": 0.2,
+      "draws": 1000
+    },
+    "invalid": {
+      "values": [
+        0,
+        0.1,
+        0.2
+      ],
+      "block": 3,
+      "draws": 1000,
+      "confidence": 0.95,
+      "seed": 7
+    },
+    "variation": {
+      "path": [
+        "values",
+        0
+      ],
+      "value": 1
+    }
+  },
+  "factor-neutralization": {
+    "expected": {
+      "neutral_scores": [
+        -1,
+        1,
+        -3,
+        3,
+        0
+      ],
+      "groups_count": 3,
+      "singletons": 1
+    },
+    "invalid": {
+      "scores": [
+        2,
+        4,
+        1
+      ],
+      "groups": [
+        "tech",
+        "",
+        "banks"
+      ]
+    },
+    "variation": {
+      "path": [
+        "scores",
+        0
+      ],
+      "value": 3
+    }
+  },
+  "volatility-target": {
+    "expected": {
+      "exposure": [
+        1,
+        0.5,
+        1.5
+      ],
+      "scaled_return": 0.07635,
+      "unscaled_return": 0.0098,
+      "capped_periods": 1
+    },
+    "invalid": {
+      "forecast_vol": [
+        0.1,
+        0
+      ],
+      "forward_returns": [
+        0.1,
+        0.02
+      ],
+      "target": 0.1,
+      "cap": 2
+    },
+    "variation": {
+      "path": [
+        "forecast_vol",
+        0
+      ],
+      "value": 0.10800000000000001
+    }
+  },
+  "regime-transitions": {
+    "expected": {
+      "observed_transitions": 4,
+      "latest_state": "down",
+      "same_state_fraction": 0,
+      "latest_row": [
+        0,
+        0,
+        1
+      ]
+    },
+    "invalid": {
+      "returns": [
+        0.01,
+        -0.01
+      ],
+      "band": -0.01
+    },
+    "variation": {
+      "path": [
+        "returns",
+        0
+      ],
+      "value": 0.1
+    }
+  },
+  "multiple-testing": {
+    "expected": {
+      "adjusted": [
+        0.0533333333333333,
+        0.04,
+        0.2,
+        0.04
+      ],
+      "raw_count": 3,
+      "retained_indices": [
+        1,
+        3
+      ]
+    },
+    "invalid": {
+      "p_values": [
+        0.3,
+        1.2
+      ],
+      "level": 0.05
+    },
+    "variation": {
+      "path": [
+        "p_values",
+        0
+      ],
+      "value": 0.043800000000000006
+    }
+  },
+  "point-in-time-join": {
+    "expected": {
+      "matches": 3,
+      "missing": 1,
+      "stale": 1,
+      "aligned_values": [
+        null,
+        40,
+        null,
+        48,
+        46
+      ]
+    },
+    "invalid": {
+      "release_times": [
+        1,
+        1
+      ],
+      "values": [
+        10,
+        20
+      ],
+      "decision_times": [
+        3,
+        4
+      ],
+      "max_age": 3
+    },
+    "variation": {
+      "path": [
+        "release_times",
+        0
+      ],
+      "value": 2
+    }
+  },
+  "historical-var": {
+    "expected": {
+      "var_fraction": 0.03,
+      "var_amount": 600.0,
+      "exceedances": 1,
+      "rank": 9
+    },
+    "invalid": {
+      "returns": [
+        0.01,
+        -0.01,
+        0
+      ],
+      "capital": 0,
+      "confidence": 0.95
+    },
+    "variation": {
+      "path": [
+        "returns",
+        0
+      ],
+      "value": -0.052500000000000005
+    }
+  },
+  "expected-shortfall": {
+    "expected": {
+      "es_fraction": 0.08,
+      "es_amount": 800,
+      "tail_observations": 1.5,
+      "worst_amount": 1000
+    },
+    "invalid": {
+      "returns": [
+        0.02,
+        -0.02
+      ],
+      "capital": 10000,
+      "confidence": 1
+    },
+    "variation": {
+      "path": [
+        "returns",
+        0
+      ],
+      "value": -0.10600000000000001
+    }
+  },
+  "parametric-var": {
+    "expected": {
+      "horizon_mean": 0.004,
+      "horizon_volatility": 0.04,
+      "var_amount": 74.39855938160215,
+      "z": 1.95996398454005
+    },
+    "invalid": {
+      "mean": 0,
+      "volatility": -0.02,
+      "periods": 2,
+      "capital": 1000,
+      "confidence": 0.99
+    },
+    "variation": {
+      "path": [
+        "mean"
+      ],
+      "value": 0.00207
+    }
+  },
+  "stress-test": {
+    "expected": {
+      "pnl": -240,
+      "equity_after": 9760,
+      "return_on_equity": -0.024,
+      "offsetting_gains": 260,
+      "largest_loss_index": 0
+    },
+    "invalid": {
+      "exposures": [
+        10,
+        -10
+      ],
+      "shocks": [
+        -0.2
+      ],
+      "equity": 1000
+    },
+    "variation": {
+      "path": [
+        "exposures",
+        0
+      ],
+      "value": 5001
+    }
+  },
+  "monte-carlo-loss": {
+    "expected": {
+      "probability_of_loss": 0.5,
+      "theoretical_loss_probability": 0.5,
+      "theoretical_mean_wealth": 10202.01340026756,
+      "paths": 2000
+    },
+    "invalid": {
+      "capital": 10000,
+      "annual_log_mean": 0,
+      "annual_vol": 0.2,
+      "years": 1,
+      "paths": 101,
+      "seed": 17
+    },
+    "variation": {
+      "path": [
+        "capital"
+      ],
+      "value": 10001
+    }
+  },
+  "execution-vwap": {
+    "expected": {
+      "market_vwap": 101,
+      "execution_vwap": 101.5,
+      "cost": 52,
+      "cost_bps": 51.48514851485
+    },
+    "invalid": {
+      "side": "sell",
+      "market_prices": [
+        100
+      ],
+      "market_sizes": [
+        0
+      ],
+      "fill_prices": [
+        101
+      ],
+      "fill_sizes": [
+        10
+      ],
+      "fees": 1
+    },
+    "variation": {
+      "path": [
+        "market_prices",
+        0
+      ],
+      "value": 101
+    }
+  },
+  "implementation-shortfall": {
+    "expected": {
+      "delay": 12,
+      "execution": 12,
+      "opportunity": 40,
+      "shortfall": 66,
+      "shortfall_bps": 132
+    },
+    "invalid": {
+      "side": "buy",
+      "target": 20,
+      "decision": 30,
+      "arrival": 30,
+      "filled": 21,
+      "average_fill": 30,
+      "final_mark": 31,
+      "fees": 1
+    },
+    "variation": {
+      "path": [
+        "target"
+      ],
+      "value": 101
+    }
+  },
+  "spread-audit": {
+    "expected": {
+      "weighted_quote": 3.5,
+      "weighted_effective": 3.25,
+      "price_improvement": 1,
+      "outside_quote_count": 0
+    },
+    "invalid": {
+      "side": "sell",
+      "bid": [
+        102
+      ],
+      "ask": [
+        99
+      ],
+      "fills": [
+        100
+      ],
+      "sizes": [
+        10
+      ]
+    },
+    "variation": {
+      "path": [
+        "bid",
+        0
+      ],
+      "value": 100
+    }
+  },
+  "book-sweep": {
+    "expected": {
+      "filled": 100,
+      "unfilled": 50,
+      "average": 99.12,
+      "cash_value": 9912,
+      "book_cost": 12
+    },
+    "invalid": {
+      "side": "buy",
+      "prices": [
+        100,
+        99
+      ],
+      "sizes": [
+        50,
+        50
+      ],
+      "quantity": 75,
+      "limit": 100
+    },
+    "variation": {
+      "path": [
+        "prices",
+        0
+      ],
+      "value": 98
+    }
+  },
+  "trade-expectancy": {
+    "expected": {
+      "cash_total": 25,
+      "mean_r": 0,
+      "win_rate": 0.25,
+      "max_losing_streak": 2,
+      "profit_factor": 1.33333333333
+    },
+    "invalid": {
+      "gross_pnl": [
+        1,
+        -1
+      ],
+      "fees": [
+        0,
+        0
+      ],
+      "initial_risk": [
+        0,
+        2
+      ]
+    },
+    "variation": {
+      "path": [
+        "gross_pnl",
+        0
+      ],
+      "value": 102
+    }
+  },
+  "round-trip-costs": {
+    "expected": {
+      "gross_pnl": 20,
+      "fees": 7.04,
+      "net_pnl": 12.96,
+      "break_even_exit": 100.701402805611
+    },
+    "invalid": {
+      "entry": 50,
+      "exit": 52,
+      "quantity": 1,
+      "buy_bps": 10,
+      "sell_bps": 10000,
+      "fixed_each": 0
+    },
+    "variation": {
+      "path": [
+        "entry"
+      ],
+      "value": 101
+    }
+  },
+  "paper-ledger": {
+    "expected": {
+      "cash": 807,
+      "units_held": 15,
+      "realized": 33.5,
+      "unrealized": 43.5,
+      "equity": 1077
+    },
+    "invalid": {
+      "starting_cash": 500,
+      "units": [
+        3,
+        -4
+      ],
+      "prices": [
+        10,
+        10
+      ],
+      "fees": [
+        0,
+        0
+      ],
+      "mark": 10
+    },
+    "variation": {
+      "path": [
+        "starting_cash"
+      ],
+      "value": 1001
+    }
+  },
+  "session-attribution": {
+    "expected": {
+      "overnight_return": 0.1,
+      "intraday_return": 0.090909090909,
+      "total_return": 0.2,
+      "overnight_points": 10,
+      "intraday_points": 10
+    },
+    "invalid": {
+      "previous_close": 100,
+      "opens": [
+        105,
+        100
+      ],
+      "closes": [
+        105
+      ]
+    },
+    "variation": {
+      "path": [
+        "previous_close"
+      ],
+      "value": 101
+    }
+  },
+  "wilder-atr": {
+    "expected": {
+      "true_ranges": [
+        5,
+        5,
+        11
+      ],
+      "atr": 8,
+      "atr_path": [
+        5,
+        8
+      ]
+    },
+    "invalid": {
+      "previous_close": 100,
+      "high": [
+        101
+      ],
+      "low": [
+        99
+      ],
+      "close": [
+        103
+      ],
+      "period": 1
+    },
+    "variation": {
+      "path": [
+        "previous_close"
+      ],
+      "value": 101
+    }
+  },
+  "breakout-audit": {
+    "expected": {
+      "break_count": 3,
+      "evaluated": 2,
+      "continued": 1,
+      "continuation_rate": 0.5,
+      "mean_signed_return": 0.01388888889
+    },
+    "invalid": {
+      "closes": [
+        10,
+        11,
+        12
+      ],
+      "lookback": 2,
+      "horizon": 1
+    },
+    "variation": {
+      "path": [
+        "closes",
+        0
+      ],
+      "value": 20
+    }
+  },
+  "bracket-replay": {
+    "expected": {
+      "bar": 2,
+      "worst_return": -0.05,
+      "best_return": 0.1,
+      "worst_exit": 95,
+      "best_exit": 110
+    },
+    "invalid": {
+      "entry": 100,
+      "stop": 101,
+      "target": 110,
+      "open": [
+        102
+      ],
+      "high": [
+        110
+      ],
+      "low": [
+        101
+      ],
+      "close": [
+        108
+      ]
+    },
+    "variation": {
+      "path": [
+        "entry"
+      ],
+      "value": 101
+    }
+  },
+  "volume-schedule": {
+    "expected": {
+      "schedule": [
+        60,
+        30,
+        20
+      ],
+      "cumulative": [
+        60,
+        90,
+        110
+      ],
+      "peak_participation": 0.12,
+      "total_lots": 11
+    },
+    "invalid": {
+      "quantity": 105,
+      "lot_size": 10,
+      "volumes": [
+        500,
+        300,
+        200
+      ]
+    },
+    "variation": {
+      "path": [
+        "quantity"
+      ],
+      "value": 220
+    }
+  },
+  "auction-cross": {
+    "expected": {
+      "price": 100,
+      "matched": 80,
+      "imbalance": 0,
+      "candidate_sizes": [
+        10,
+        80,
+        30
+      ]
+    },
+    "invalid": {
+      "prices": [
+        100,
+        99
+      ],
+      "bids": [
+        10,
+        20
+      ],
+      "asks": [
+        20,
+        10
+      ],
+      "reference": 99
+    },
+    "variation": {
+      "path": [
+        "bids",
+        0
+      ],
+      "value": 21
+    }
+  },
+  "depth-imbalance": {
+    "expected": {
+      "mid": 100,
+      "weighted_mid": 100.5,
+      "imbalance_by_depth": [
+        0.5,
+        -0.2
+      ],
+      "spread_bps": 200
+    },
+    "invalid": {
+      "bid_prices": [
+        101
+      ],
+      "bid_sizes": [
+        1
+      ],
+      "ask_prices": [
+        100
+      ],
+      "ask_sizes": [
+        2
+      ]
+    },
+    "variation": {
+      "path": [
+        "bid_prices",
+        0
+      ],
+      "value": 100
+    }
+  },
+  "fill-reconciliation": {
+    "expected": {
+      "unmatched_count": 1,
+      "mismatch_count": 1,
+      "quantity_delta": -4,
+      "cash_delta": 220
+    },
+    "invalid": {
+      "broker": [
+        {
+          "id": "A",
+          "qty": 1,
+          "price": 50,
+          "fee": 0
+        },
+        {
+          "id": "A",
+          "qty": 1,
+          "price": 50,
+          "fee": 0
+        }
+      ],
+      "ledger": []
+    },
+    "variation": {
+      "path": [
+        "broker",
+        0,
+        "qty"
+      ],
+      "value": 11
+    }
+  },
+  "crypto-funding": {
+    "expected": {
+      "paid": 0.2,
+      "received": 0.72,
+      "funding_cash": 0.52,
+      "net_pnl": 4.02
+    },
+    "invalid": {
+      "signed_units": [
+        1
+      ],
+      "marks": [
+        -10
+      ],
+      "rates": [
+        0.001
+      ],
+      "trade_pnl": 0,
+      "fees": 0
+    },
+    "variation": {
+      "path": [
+        "signed_units",
+        0
+      ],
+      "value": 3
+    }
+  },
+  "crypto-futures-basis": {
+    "expected": {
+      "basis": [
+        0.01,
+        0.03
+      ],
+      "annualized_simple": [
+        0.121666666667,
+        0.121666666667
+      ],
+      "basis_cash": [
+        1,
+        3
+      ],
+      "adjacent_spreads": [
+        2
+      ]
+    },
+    "invalid": {
+      "spot": 100,
+      "days": [
+        90,
+        30
+      ],
+      "futures": [
+        102,
+        101
+      ],
+      "annual_carry": 0.05
+    },
+    "variation": {
+      "path": [
+        "spot"
+      ],
+      "value": 101
+    }
+  },
+  "crypto-pool-swap": {
+    "expected": {
+      "amount_out": 100,
+      "input_fee": 1,
+      "average_out_per_in": 1,
+      "total_discount": 0.1,
+      "post_reserve_in": 1090
+    },
+    "invalid": {
+      "reserve_in": 990,
+      "reserve_out": 1100,
+      "amount_in": 100,
+      "fee_bps": 10000
+    },
+    "variation": {
+      "path": [
+        "reserve_in"
+      ],
+      "value": 991
+    }
+  },
+  "crypto-lp-divergence": {
+    "expected": {
+      "hold_value": 5000,
+      "pool_value": 4000,
+      "divergence": -0.2,
+      "fee_break_even": 1050,
+      "net_vs_hold": -900
+    },
+    "invalid": {
+      "base_units": 10,
+      "initial_price": 100,
+      "final_price": 0,
+      "fees_earned": 0,
+      "costs": 0
+    },
+    "variation": {
+      "path": [
+        "base_units"
+      ],
+      "value": 11
+    }
+  },
+  "crypto-token-unlocks": {
+    "expected": {
+      "monthly_unlocks": [
+        100,
+        100,
+        200,
+        100
+      ],
+      "ending_float": 1500,
+      "peak_month": 3,
+      "float_growth": 0.5
+    },
+    "invalid": {
+      "starting_float": 1000,
+      "allocations": [
+        100
+      ],
+      "first_months": [
+        0
+      ],
+      "tranches": [
+        2
+      ],
+      "months": 4
+    },
+    "variation": {
+      "path": [
+        "starting_float"
+      ],
+      "value": 1001
+    }
+  },
+  "crypto-venue-premium": {
+    "expected": {
+      "displayed_premium": 0.05,
+      "delivered": 9.9,
+      "cash_out": 1003,
+      "net_cash": 34.421,
+      "net_proceeds": 1037.421
+    },
+    "invalid": {
+      "quantity": 1,
+      "entry_ask": 100,
+      "exit_bid": 105,
+      "entry_fx": 1,
+      "exit_fx": 1,
+      "entry_bps": 10,
+      "exit_bps": 20,
+      "withdraw_units": 1,
+      "cash_cost": 2
+    },
+    "variation": {
+      "path": [
+        "quantity"
+      ],
+      "value": 11
+    }
+  },
+  "crypto-peg-monitor": {
+    "expected": {
+      "outside_minutes": 60,
+      "below_minutes": 50,
+      "above_minutes": 10,
+      "max_abs_bps": 200,
+      "longest_minutes": 60,
+      "mean_abs_bps": 90
+    },
+    "invalid": {
+      "target": 1,
+      "prices": [
+        1,
+        0.99
+      ],
+      "minutes": [
+        1,
+        0
+      ],
+      "tolerance_bps": 10
+    },
+    "variation": {
+      "path": [
+        "target"
+      ],
+      "value": 2
+    }
+  },
+  "crypto-staking-dilution": {
+    "expected": {
+      "ending_units": 117.81,
+      "net_rewards": 18.81,
+      "commission_units": 2.09,
+      "net_unit_return": 0.1781,
+      "supply_return": 0.092
+    },
+    "invalid": {
+      "starting_units": 10,
+      "gross_rates": [
+        0.1
+      ],
+      "supply_growth": [
+        -1
+      ],
+      "commission": 0.1,
+      "unit_losses": [
+        0
+      ]
+    },
+    "variation": {
+      "path": [
+        "starting_units"
+      ],
+      "value": 101
+    }
+  },
+  "crypto-token-valuation": {
+    "expected": {
+      "market_cap": 2000000,
+      "fdv": 10000000,
+      "float_fraction": 0.2,
+      "implied_prices": [
+        1,
+        0.75
+      ],
+      "growth_needed_for_flat_price": [
+        1,
+        3
+      ]
+    },
+    "invalid": {
+      "price": 2,
+      "circulating": 100,
+      "max_supply": 200,
+      "future_float": [
+        250
+      ],
+      "value_growth": [
+        0
+      ]
+    },
+    "variation": {
+      "path": [
+        "price"
+      ],
+      "value": 3
+    }
+  },
+  "crypto-gas-budget": {
+    "expected": {
+      "effective_gwei": 22,
+      "burn_eth": 0.00042,
+      "tip_eth": 4.2e-05,
+      "actual_cash": 1.386,
+      "max_cash": 3.3
+    },
+    "invalid": {
+      "gas_limit": 21000,
+      "gas_used": 23000,
+      "base_gwei": 20,
+      "tip_cap_gwei": 2,
+      "max_gwei": 30,
+      "eth_price": 3000
+    },
+    "variation": {
+      "path": [
+        "gas_limit"
+      ],
+      "value": 50001
+    }
+  },
+  "balance-sheet-check": {
+    "expected": {
+      "unexplained_assets": 1,
+      "working_capital": 80,
+      "current_ratio": 1.8,
+      "quick_ratio": 1.2
+    },
+    "invalid": {
+      "assets": 500,
+      "liabilities": 300,
+      "equity": 200,
+      "current_assets": 180,
+      "current_liabilities": 100,
+      "quick_assets": 181,
+      "tolerance": 0.5
+    },
+    "variation": {
+      "path": [
+        "assets"
+      ],
+      "value": 501
+    }
+  },
+  "cash-flow-reconciliation": {
+    "expected": {
+      "implied_close": 82,
+      "unexplained_change": 2,
+      "cash_before_financing": 105
+    },
+    "invalid": {
+      "opening": 75,
+      "operating": 95,
+      "investing": -65,
+      "financing": -20,
+      "fx": -3,
+      "other": 0,
+      "closing": 84,
+      "tolerance": -1
+    },
+    "variation": {
+      "path": [
+        "opening"
+      ],
+      "value": 76
+    }
+  },
+  "earnings-quality": {
+    "expected": {
+      "cash_conversion": [
+        0.9,
+        1.0833333333333333
+      ],
+      "free_cash": [
+        25,
+        40
+      ],
+      "accrual_ratio": [
+        0.05,
+        -0.04
+      ],
+      "cumulative_free_cash": 65
+    },
+    "invalid": {
+      "income": [
+        50,
+        60
+      ],
+      "operating_cash": [
+        45,
+        65
+      ],
+      "capex": [
+        20,
+        -25
+      ],
+      "assets": [
+        90,
+        110,
+        140
+      ]
+    },
+    "variation": {
+      "path": [
+        "income",
+        0
+      ],
+      "value": 51
+    }
+  },
+  "cash-conversion-cycle": {
+    "expected": {
+      "collection_days": 30,
+      "inventory_days": 50,
+      "payable_days": 30,
+      "cycle_days": 50,
+      "cash_per_collection_day": 3.3333333333333335
+    },
+    "invalid": {
+      "days": 360,
+      "credit_sales": 1200,
+      "cogs": 900,
+      "credit_purchases": 0,
+      "receivables": [
+        80,
+        120
+      ],
+      "inventory": [
+        110,
+        140
+      ],
+      "payables": [
+        50,
+        70
+      ]
+    },
+    "variation": {
+      "path": [
+        "days"
+      ],
+      "value": 361
+    }
+  },
+  "dupont-roe": {
+    "expected": {
+      "net_margin": 0.1,
+      "asset_turnover": 2,
+      "equity_multiplier": 2,
+      "roe": 0.4,
+      "income_to_assets": 0.2
+    },
+    "invalid": {
+      "sales": 800,
+      "common_income": 80,
+      "assets": [
+        360,
+        440
+      ],
+      "common_equity": [
+        -180,
+        220
+      ]
+    },
+    "variation": {
+      "path": [
+        "sales"
+      ],
+      "value": 801
+    }
+  },
+  "roic-spread": {
+    "expected": {
+      "nopat": 90,
+      "roic": 0.18,
+      "spread": 0.08,
+      "economic_profit": 40,
+      "capital_charge": 50
+    },
+    "invalid": {
+      "ebit": 120,
+      "tax_rate": 0.25,
+      "invested_capital": [
+        450,
+        0
+      ],
+      "wacc": 0.1
+    },
+    "variation": {
+      "path": [
+        "ebit"
+      ],
+      "value": 121
+    }
+  },
+  "operating-profit-bridge": {
+    "expected": {
+      "operating_profit": [
+        150,
+        160
+      ],
+      "sales_effect": 80,
+      "margin_effect": -60,
+      "expense_effect": -10,
+      "change": 10
+    },
+    "invalid": {
+      "sales": [
+        1000,
+        0
+      ],
+      "cogs": [
+        600,
+        780
+      ],
+      "opex": [
+        250,
+        260
+      ]
+    },
+    "variation": {
+      "path": [
+        "sales",
+        0
+      ],
+      "value": 1001
+    }
+  },
+  "segment-growth": {
+    "expected": {
+      "contributions": [
+        0.06,
+        -0.04,
+        0.08
+      ],
+      "adjustment_contribution": -0.02,
+      "consolidated_growth": 0.08,
+      "unexplained_change": 0
+    },
+    "invalid": {
+      "prior": [
+        60,
+        40
+      ],
+      "current": [
+        66,
+        36,
+        8
+      ],
+      "adjustments": [
+        0,
+        -2
+      ],
+      "reported": [
+        100,
+        108
+      ]
+    },
+    "variation": {
+      "path": [
+        "prior",
+        0
+      ],
+      "value": 61
+    }
+  },
+  "constant-currency-growth": {
+    "expected": {
+      "constant_growth": 0.1,
+      "reported_growth": 0.045,
+      "translation_effect": -11,
+      "local_effect": 20
+    },
+    "invalid": {
+      "prior_local": [
+        100,
+        50
+      ],
+      "current_local": [
+        110,
+        55
+      ],
+      "prior_fx": [
+        1,
+        2
+      ],
+      "current_fx": [
+        1,
+        0
+      ]
+    },
+    "variation": {
+      "path": [
+        "prior_local",
+        0
+      ],
+      "value": 101
+    }
+  },
+  "eps-bridge": {
+    "expected": {
+      "eps": [
+        2,
+        2.4
+      ],
+      "earnings_effect": 0.16,
+      "share_effect": 0.24,
+      "eps_growth": 0.2
+    },
+    "invalid": {
+      "common_income": [
+        100,
+        108
+      ],
+      "weighted_shares": [
+        50,
+        0
+      ]
+    },
+    "variation": {
+      "path": [
+        "common_income",
+        0
+      ],
+      "value": 101
+    }
+  },
+  "debt-service-coverage": {
+    "expected": {
+      "headroom": [
+        25,
+        -22.5,
+        40
+      ],
+      "minimum_observed": 1,
+      "total_shortfall": 22.5
+    },
+    "invalid": {
+      "available_cash": [
+        150,
+        90
+      ],
+      "principal": [
+        80,
+        -80
+      ],
+      "interest": [
+        20,
+        10
+      ],
+      "minimum_ratio": 1.25
+    },
+    "variation": {
+      "path": [
+        "available_cash",
+        0
+      ],
+      "value": 151
+    }
+  },
+  "retained-earnings": {
+    "expected": {
+      "implied_close": 340,
+      "unexplained_change": -2,
+      "implied_dividends": 22,
+      "retained_from_profit": 45
+    },
+    "invalid": {
+      "opening": 300,
+      "earnings": 65,
+      "dividends": -20,
+      "adjustments": -5,
+      "closing": 338
+    },
+    "variation": {
+      "path": [
+        "opening"
+      ],
+      "value": 301
+    }
+  },
+  "deferred-revenue": {
+    "expected": {
+      "balances": [
+        80,
+        85
+      ],
+      "unexplained_close": 1,
+      "total_released": 80,
+      "net_deferral": -10
+    },
+    "invalid": {
+      "opening": 100,
+      "deferrals": [
+        30,
+        40
+      ],
+      "released": [
+        150,
+        30
+      ],
+      "other": [
+        0,
+        -5
+      ],
+      "reported_close": 86
+    },
+    "variation": {
+      "path": [
+        "opening"
+      ],
+      "value": 101
+    }
+  },
+  "break-even-volume": {
+    "expected": {
+      "break_even_units": 50,
+      "target_units": 71,
+      "profit": 600,
+      "margin_of_safety": 0.375
+    },
+    "invalid": {
+      "price": 30,
+      "variable_cost": 30,
+      "fixed_cost": 1000,
+      "units": 80,
+      "target_profit": 401
+    },
+    "variation": {
+      "path": [
+        "price"
+      ],
+      "value": 51
+    }
+  },
+  "fixed-asset-bridge": {
+    "expected": {
+      "implied_close": 313,
+      "unexplained_close": 0,
+      "additions_less_cash": 6,
+      "replacement_multiple": 1.75
+    },
+    "invalid": {
+      "opening": 300,
+      "additions": 70,
+      "depreciation": 40,
+      "disposed_book_value": -10,
+      "impairment": 5,
+      "other": -2,
+      "closing": 313,
+      "cash_capex": 64
+    },
+    "variation": {
+      "path": [
+        "opening"
+      ],
+      "value": 301
+    }
+  },
+  "dcf-valuation": {
+    "expected": {
+      "pv_forecast": 200,
+      "pv_terminal": 1000,
+      "enterprise_value": 1200,
+      "equity_value": 1000,
+      "per_share": 20
+    },
+    "invalid": {
+      "fcff": [
+        110,
+        121
+      ],
+      "wacc": 0.1,
+      "terminal_growth": 0.1,
+      "net_debt": 200,
+      "shares": 50
+    },
+    "variation": {
+      "path": [
+        "fcff",
+        0
+      ],
+      "value": 111
+    }
+  },
+  "cost-of-capital": {
+    "expected": {
+      "cost_equity": 0.1,
+      "after_tax_debt_cost": 0.045,
+      "equity_weight": 0.6,
+      "wacc": 0.078
+    },
+    "invalid": {
+      "market_equity": 600,
+      "market_debt": -400,
+      "risk_free": 0.04,
+      "beta": 1.2,
+      "equity_premium": 0.05,
+      "borrowing_rate": 0.06,
+      "tax_rate": 0.25
+    },
+    "variation": {
+      "path": [
+        "market_equity"
+      ],
+      "value": 601
+    }
+  },
+  "trading-comparables": {
+    "expected": {
+      "multiple_range": [
+        6,
+        8,
+        10
+      ],
+      "equity_range": [
+        80,
+        120,
+        160
+      ],
+      "per_share_range": [
+        8,
+        12,
+        16
+      ],
+      "excluded_peers": [
+        6
+      ]
+    },
+    "invalid": {
+      "peer_ev": [
+        50,
+        120,
+        80
+      ],
+      "peer_ebitda": [
+        10,
+        20,
+        0
+      ],
+      "target_ebitda": 20,
+      "net_debt": 40,
+      "shares": 10
+    },
+    "variation": {
+      "path": [
+        "peer_ev",
+        0
+      ],
+      "value": 100
+    }
+  },
+  "enterprise-equity-bridge": {
+    "expected": {
+      "net_debt": 200,
+      "equity_value": 940,
+      "per_share": 47,
+      "adjustments": -260,
+      "senior_and_other_claims": 390
+    },
+    "invalid": {
+      "enterprise_value": 1200,
+      "debt": 300,
+      "preferred": 50,
+      "minority": 40,
+      "excess_cash": 100,
+      "nonoperating_assets": 30,
+      "diluted_shares": 0
+    },
+    "variation": {
+      "path": [
+        "enterprise_value"
+      ],
+      "value": 1201
+    }
+  },
+  "merger-accretion": {
+    "expected": {
+      "issued_shares": 5,
+      "pro_forma_income": 115,
+      "pro_forma_eps": 2.090909090909091,
+      "accretion": 0.045454545454545456,
+      "neutral_synergies": 5.333333333333333
+    },
+    "invalid": {
+      "buyer_income": 100,
+      "buyer_shares": 50,
+      "issue_price": 20,
+      "target_income": 15,
+      "purchase_price": 200,
+      "debt_fraction": 1.1,
+      "debt_rate": 0.08,
+      "synergies": 12,
+      "amortization": 4,
+      "tax_rate": 0.25
+    },
+    "variation": {
+      "path": [
+        "buyer_income"
+      ],
+      "value": 101
+    }
+  },
+  "lbo-returns": {
+    "expected": {
+      "initial_equity": 500,
+      "debt_schedule": [
+        600,
+        480,
+        300
+      ],
+      "exit_equity": 1140,
+      "moic": 2.28,
+      "earnings_effect": 240
+    },
+    "invalid": {
+      "entry_ebitda": 150,
+      "entry_multiple": 8,
+      "debt": 1200,
+      "fees": 0,
+      "annual_cash": [
+        100,
+        120,
+        180
+      ],
+      "exit_ebitda": 180,
+      "exit_multiple": 8
+    },
+    "variation": {
+      "path": [
+        "entry_ebitda"
+      ],
+      "value": 151
+    }
+  },
+  "project-npv": {
+    "expected": {
+      "npv": 20,
+      "discounted_inflows": [
+        60,
+        60
+      ],
+      "discounted_payback_years": 1.6666666666666667,
+      "profitability_index": 1.2
+    },
+    "invalid": {
+      "initial_cost": 100,
+      "annual_inflows": [
+        66,
+        -10
+      ],
+      "discount_rate": 0.1
+    },
+    "variation": {
+      "path": [
+        "initial_cost"
+      ],
+      "value": 101
+    }
+  },
+  "ipo-proceeds": {
+    "expected": {
+      "issuer_net": 182,
+      "seller_net": 93,
+      "total_offering": 300,
+      "post_equity_value": 1200,
+      "new_issue_fraction": 0.16666666666666666
+    },
+    "invalid": {
+      "existing_shares": 100,
+      "new_shares": 20,
+      "secondary_shares": 110,
+      "offer_price": 10,
+      "underwriting_rate": 0.07,
+      "issuer_costs": 4
+    },
+    "variation": {
+      "path": [
+        "existing_shares"
+      ],
+      "value": 101
+    }
+  },
+  "purchase-price-allocation": {
+    "expected": {
+      "deferred_tax_liability": 30,
+      "net_identifiable_assets": 390,
+      "goodwill": 110,
+      "goodwill_fraction": 0.22
+    },
+    "invalid": {
+      "consideration": 500,
+      "net_book_assets": 300,
+      "tangible_step_up": 80,
+      "new_intangibles": 40,
+      "other_net_adjustment": 0,
+      "tax_rate": 1.25
+    },
+    "variation": {
+      "path": [
+        "consideration"
+      ],
+      "value": 501
+    }
+  },
+  "sum-of-parts": {
+    "expected": {
+      "division_values": [
+        300,
+        300
+      ],
+      "central_drag": 80,
+      "enterprise_value": 520,
+      "equity_value": 400,
+      "per_share": 20
+    },
+    "invalid": {
+      "division_ebitda": [
+        50,
+        30
+      ],
+      "multiples": [
+        6
+      ],
+      "central_cost": 10,
+      "overhead_multiple": 8,
+      "net_debt": 120,
+      "shares": 20
+    },
+    "variation": {
+      "path": [
+        "division_ebitda",
+        0
+      ],
+      "value": 51
+    }
+  },
+  "position-sizing": {
+    "expected": {
+      "units": 250,
+      "loss_at_stop": 1050,
+      "notional": 25000
+    },
+    "invalid": {
+      "side": "long",
+      "entry": 100,
+      "stop": 104,
+      "risk_cash": 1050,
+      "max_notional": 30000,
+      "cost_per_unit": 0.2,
+      "lot": 10
+    },
+    "variation": {
+      "path": [
+        "entry"
+      ],
+      "value": 101
+    }
+  },
+  "bond-duration": {
+    "expected": {
+      "price": 1000,
+      "macaulay_years": 1.95238095238,
+      "modified_years": 1.85941043084
+    },
+    "invalid": {
+      "face": 1000,
+      "coupon": 0.05,
+      "annual_yield": -1,
+      "payments_per_year": 1,
+      "periods": 2,
+      "shock_bps": 100
+    },
+    "variation": {
+      "path": [
+        "face"
+      ],
+      "value": 1001
+    }
+  },
+  "option-greeks": {
+    "expected": {
+      "price": 10.4505835722,
+      "delta": 0.6368306512,
+      "gamma": 0.01876201735,
+      "vega_per_point": 0.3752403469
+    },
+    "invalid": {
+      "kind": "call",
+      "spot": 100,
+      "strike": 100,
+      "years": 0,
+      "volatility": 0.2,
+      "rate": 0.05,
+      "dividend_yield": 0
+    },
+    "variation": {
+      "path": [
+        "spot"
+      ],
+      "value": 101
+    }
+  },
+  "margin-cushion": {
+    "expected": {
+      "equity": 5000,
+      "call_price": 40,
+      "cash_shortfall_after": 600
+    },
+    "invalid": {
+      "shares": 100,
+      "price": 80,
+      "loan": 3000,
+      "maintenance": 1,
+      "shock": -0.6
+    },
+    "variation": {
+      "path": [
+        "shares"
+      ],
+      "value": 101
+    }
+  },
+  "liquidity-horizon": {
+    "expected": {
+      "normal_sessions": 2,
+      "stressed_sessions": 4,
+      "stressed_residual": 600
+    },
+    "invalid": {
+      "units": 2400,
+      "volumes": [
+        10000,
+        0,
+        0
+      ],
+      "participation": 0.1,
+      "haircut": 0.5,
+      "deadline": 3
+    },
+    "variation": {
+      "path": [
+        "units"
+      ],
+      "value": 2401
+    }
+  },
+  "portfolio-returns": {
+    "expected": {
+      "rebalanced_return": 0.21,
+      "buy_hold_return": 0.2,
+      "one_way_turnover": 0.04545454545
+    },
+    "invalid": {
+      "weights": [
+        0.5,
+        0.4
+      ],
+      "returns": [
+        [
+          0.2,
+          0
+        ],
+        [
+          0,
+          0.2
+        ]
+      ]
+    },
+    "variation": {
+      "path": [
+        "returns",
+        0,
+        0
+      ],
+      "value": 0.21500000000000002
+    }
+  },
+  "rebalance-plan": {
+    "expected": {
+      "trade_values": [
+        -500,
+        1500
+      ],
+      "after_total": 11000,
+      "sales": 500
+    },
+    "invalid": {
+      "values": [
+        6000,
+        4000
+      ],
+      "target": [
+        0.3,
+        0.5
+      ],
+      "cash_flow": 1000
+    },
+    "variation": {
+      "path": [
+        "values",
+        0
+      ],
+      "value": 6001
+    }
+  },
+  "risk-contribution": {
+    "expected": {
+      "annual_volatility": 0.15,
+      "vol_contributions": [
+        0.1,
+        0.05
+      ]
+    },
+    "invalid": {
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "returns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "periods_per_year": 100
+    },
+    "variation": {
+      "path": [
+        "returns",
+        0,
+        0
+      ],
+      "value": -0.0204
+    }
+  },
+  "portfolio-concentration": {
+    "expected": {
+      "hhi": 0.38,
+      "top_weight": 0.8,
+      "effective_holdings": 2.63157894737
+    },
+    "invalid": {
+      "values": [
+        1,
+        -1,
+        4
+      ],
+      "top_n": 1
+    },
+    "variation": {
+      "path": [
+        "values",
+        0
+      ],
+      "value": 201
+    }
+  },
+  "performance-attribution": {
+    "expected": {
+      "allocation": 0.005,
+      "selection": 0.005,
+      "interaction": 0.003,
+      "excess": 0.013
+    },
+    "invalid": {
+      "weights": [
+        0.6,
+        0.3
+      ],
+      "benchmark_weights": [
+        0.5,
+        0.5
+      ],
+      "returns": [
+        0.12,
+        0.04
+      ],
+      "benchmark_returns": [
+        0.1,
+        0.05
+      ]
+    },
+    "variation": {
+      "path": [
+        "returns",
+        0
+      ],
+      "value": 0.12940000000000002
+    }
+  },
+  "tracking-error": {
+    "expected": {
+      "annual_tracking_error": 0.1,
+      "annual_active_mean": 1,
+      "information_ratio": 10
+    },
+    "invalid": {
+      "returns": [
+        0.02,
+        0.03
+      ],
+      "benchmark": [
+        0.01
+      ],
+      "periods_per_year": 12
+    },
+    "variation": {
+      "path": [
+        "returns",
+        0
+      ],
+      "value": 0.022400000000000003
+    }
+  },
+  "minimum-variance": {
+    "expected": {
+      "weight_a": 0.2,
+      "weight_b": 0.8,
+      "volatility": 0.0894427191
+    },
+    "invalid": {
+      "vol_a": 0.2,
+      "vol_b": 0.1,
+      "correlation": 1.1
+    },
+    "variation": {
+      "path": [
+        "vol_a"
+      ],
+      "value": 0.21500000000000002
+    }
+  },
+  "time-weighted-return": {
+    "expected": {
+      "period_returns": [
+        0.1,
+        -0.1
+      ],
+      "time_weighted_return": -0.01,
+      "investment_gain": -60
+    },
+    "invalid": {
+      "initial": 1000,
+      "ending_values": [
+        1600,
+        1340
+      ],
+      "end_flows": [
+        2000,
+        -100
+      ]
+    },
+    "variation": {
+      "path": [
+        "initial"
+      ],
+      "value": 1001
+    }
+  },
+  "dated-irr": {
+    "expected": {
+      "annual_irr": 0.1,
+      "net_gain": 220,
+      "days": 730
+    },
+    "invalid": {
+      "dates": [
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01"
+      ],
+      "flows": [
+        -1000,
+        2000,
+        -10
+      ]
+    },
+    "variation": {
+      "path": [
+        "flows",
+        0
+      ],
+      "value": -999
+    }
+  },
+  "dividend-calendar": {
+    "expected": {
+      "gross": 70,
+      "withheld": 5,
+      "net": 65,
+      "payment_months": 2
+    },
+    "invalid": {
+      "pay_dates": [
+        "2026-02-30"
+      ],
+      "shares": [
+        10
+      ],
+      "per_share": [
+        2
+      ],
+      "withholding": [
+        0.1
+      ]
+    },
+    "variation": {
+      "path": [
+        "shares",
+        0
+      ],
+      "value": 11
+    }
+  },
+  "sec-facts": {
+    "expected": {
+      "value": 800,
+      "available_rows": 1,
+      "filed": "2025-02-10"
+    },
+    "invalid": {
+      "company": {
+        "facts": {}
+      },
+      "taxonomy": "us-gaap",
+      "tag": "Sales",
+      "unit": "USD",
+      "start": null,
+      "end": "2024-12-31",
+      "as_of": "2024-12-01"
+    },
+    "variation": {
+      "path": [
+        "company",
+        "facts",
+        "us-gaap",
+        "Revenue",
+        "units",
+        "USD",
+        0,
+        "val"
+      ],
+      "value": 801
+    }
+  },
+  "ownership-changes": {
+    "expected": {
+      "initiated": 1,
+      "exited": 1,
+      "increased": 1,
+      "reduced": 1
+    },
+    "invalid": {
+      "prior": {
+        "AAA": -1
+      },
+      "current": {
+        "AAA": 2
+      }
+    },
+    "variation": {
+      "path": [
+        "prior",
+        "AAA"
+      ],
+      "value": 101
+    }
+  },
+  "filing-diff": {
+    "expected": {
+      "added_count": 2,
+      "removed_count": 1,
+      "unchanged_count": 1
+    },
+    "invalid": {
+      "old": [
+        ""
+      ],
+      "new": [
+        "No change."
+      ]
+    },
+    "variation": {
+      "path": ["new", 1],
+      "value": "We serve 40 customers."
+    }
+  },
+  "earnings-surprise": {
+    "expected": {
+      "revenue_surprise": 0.08,
+      "eps_surprise": 0.05,
+      "eps_delta": 0.06,
+      "beats": 2
+    },
+    "invalid": {
+      "revenue": 540,
+      "revenue_estimate": 0,
+      "eps": 1.26,
+      "eps_estimate": 1.2
+    },
+    "variation": {
+      "path": [
+        "revenue"
+      ],
+      "value": 541
+    }
+  },
+  "guidance-revision": {
+    "expected": {
+      "midpoint": 495,
+      "midpoint_change": -25,
+      "width_change": -20,
+      "consensus_gap": -55
+    },
+    "invalid": {
+      "old": [
+        540,
+        500
+      ],
+      "new": [
+        485,
+        505
+      ],
+      "consensus": 550
+    },
+    "variation": {
+      "path": [
+        "old",
+        0
+      ],
+      "value": 501
+    }
+  },
+  "estimate-revisions": {
+    "expected": {
+      "up": 2,
+      "down": 1,
+      "unchanged": 1,
+      "net_breadth": 0.25,
+      "mean_revision": 0.25
+    },
+    "invalid": {
+      "before": [
+        1,
+        2
+      ],
+      "after": [
+        3
+      ]
+    },
+    "variation": {
+      "path": [
+        "before",
+        0
+      ],
+      "value": 11
+    }
+  },
+  "yield-curve": {
+    "expected": {
+      "moves_bps": [
+        -70,
+        -30,
+        20
+      ],
+      "slope_bps": 40,
+      "slope_change_bps": 90,
+      "butterfly_bps": -20
+    },
+    "invalid": {
+      "before": [
+        0.03,
+        0.04
+      ],
+      "after": [
+        0.04,
+        0.05,
+        0.06
+      ]
+    },
+    "variation": {
+      "path": [
+        "before",
+        0
+      ],
+      "value": 0.05450000000000001
+    }
+  },
+  "sector-rotation": {
+    "expected": {
+      "new_leaders": 2,
+      "recent_outperformers": 2,
+      "largest_rank_gain": 2
+    },
+    "invalid": {
+      "sectors": [
+        "Tech",
+        "Tech"
+      ],
+      "prior": [
+        0.1,
+        0.05
+      ],
+      "recent": [
+        0.01,
+        0.02
+      ],
+      "benchmark": [
+        0.02,
+        0.01
+      ]
+    },
+    "variation": {
+      "path": [
+        "prior",
+        1
+      ],
+      "value": 0.08
+    }
+  },
+  "market-breadth": {
+    "expected": {
+      "advancers": 2,
+      "decliners": 1,
+      "net_breadth": 0.25,
+      "up_volume_share": 0.3,
+      "volume_balance": -0.3
+    },
+    "invalid": {
+      "returns": [
+        0.01,
+        0.02
+      ],
+      "volume": [
+        0,
+        0
+      ]
+    },
+    "variation": {
+      "path": [
+        "returns",
+        2
+      ],
+      "value": 1
+    }
+  },
+  "fx-translation": {
+    "expected": {
+      "local_return": 0.1,
+      "currency_return": -0.1,
+      "home_return": -0.01,
+      "interaction": -0.01
+    },
+    "invalid": {
+      "local_start": 100,
+      "local_end": 110,
+      "fx_start": 0,
+      "fx_end": 1.08
+    },
+    "variation": {
+      "path": [
+        "local_start"
+      ],
+      "value": 101
+    }
+  }
+}

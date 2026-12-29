@@ -1,0 +1,7 @@
+{
+  "mean": 0.001,
+  "volatility": 0.02,
+  "periods": 4,
+  "capital": 1000,
+  "confidence": 0.975
+}

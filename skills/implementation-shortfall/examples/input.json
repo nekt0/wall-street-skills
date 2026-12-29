@@ -1,0 +1,10 @@
+{
+  "side": "buy",
+  "target": 100,
+  "decision": 50,
+  "arrival": 50.2,
+  "filled": 60,
+  "average_fill": 50.4,
+  "final_mark": 51,
+  "fees": 2
+}

@@ -1,0 +1,8 @@
+{
+  "gas_limit": 50000,
+  "gas_used": 21000,
+  "base_gwei": 20,
+  "tip_cap_gwei": 5,
+  "max_gwei": 22,
+  "eth_price": 3000
+}

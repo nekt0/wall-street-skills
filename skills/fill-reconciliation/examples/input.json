@@ -1,0 +1,24 @@
+{
+  "broker": [
+    {
+      "id": "A",
+      "qty": 10,
+      "price": 50,
+      "fee": 1
+    },
+    {
+      "id": "B",
+      "qty": -4,
+      "price": 55,
+      "fee": 1
+    }
+  ],
+  "ledger": [
+    {
+      "id": "A",
+      "qty": 10,
+      "price": 50,
+      "fee": 2
+    }
+  ]
+}

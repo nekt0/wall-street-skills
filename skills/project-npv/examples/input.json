@@ -1,0 +1,8 @@
+{
+  "initial_cost": 100,
+  "annual_inflows": [
+    66,
+    72.6
+  ],
+  "discount_rate": 0.1
+}

@@ -1,0 +1,12 @@
+{
+  "buyer_income": 100,
+  "buyer_shares": 50,
+  "issue_price": 20,
+  "target_income": 15,
+  "purchase_price": 200,
+  "debt_fraction": 0.5,
+  "debt_rate": 0.08,
+  "synergies": 12,
+  "amortization": 4,
+  "tax_rate": 0.25
+}

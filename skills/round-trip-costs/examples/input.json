@@ -1,0 +1,8 @@
+{
+  "entry": 100,
+  "exit": 102,
+  "quantity": 10,
+  "buy_bps": 10,
+  "sell_bps": 20,
+  "fixed_each": 2
+}

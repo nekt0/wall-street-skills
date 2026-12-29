@@ -1,0 +1,20 @@
+{
+  "side": "buy",
+  "market_prices": [
+    100,
+    102
+  ],
+  "market_sizes": [
+    300,
+    300
+  ],
+  "fill_prices": [
+    100,
+    102
+  ],
+  "fill_sizes": [
+    25,
+    75
+  ],
+  "fees": 2
+}

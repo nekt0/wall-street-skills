@@ -1,0 +1,9 @@
+{
+  "kind": "call",
+  "spot": 100,
+  "strike": 100,
+  "years": 1,
+  "volatility": 0.2,
+  "rate": 0.05,
+  "dividend_yield": 0
+}

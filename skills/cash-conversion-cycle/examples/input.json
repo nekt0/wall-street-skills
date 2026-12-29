@@ -1,0 +1,18 @@
+{
+  "days": 360,
+  "credit_sales": 1200,
+  "cogs": 900,
+  "credit_purchases": 720,
+  "receivables": [
+    80,
+    120
+  ],
+  "inventory": [
+    110,
+    140
+  ],
+  "payables": [
+    50,
+    70
+  ]
+}

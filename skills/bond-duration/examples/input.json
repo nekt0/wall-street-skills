@@ -1,0 +1,8 @@
+{
+  "face": 1000,
+  "coupon": 0.05,
+  "annual_yield": 0.05,
+  "payments_per_year": 1,
+  "periods": 2,
+  "shock_bps": 100
+}

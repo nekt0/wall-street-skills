@@ -1,0 +1,11 @@
+{
+  "units": 2400,
+  "volumes": [
+    10000,
+    14000,
+    12000
+  ],
+  "participation": 0.1,
+  "haircut": 0.5,
+  "deadline": 3
+}

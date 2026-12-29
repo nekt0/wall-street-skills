@@ -1,0 +1,6 @@
+{
+  "observations": 22,
+  "initial_train": 8,
+  "gap": 2,
+  "test_size": 5
+}

@@ -1,0 +1,9 @@
+{
+  "ebit": 120,
+  "tax_rate": 0.25,
+  "invested_capital": [
+    450,
+    550
+  ],
+  "wacc": 0.1
+}

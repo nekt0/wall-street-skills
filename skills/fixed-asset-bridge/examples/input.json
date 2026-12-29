@@ -1,0 +1,10 @@
+{
+  "opening": 300,
+  "additions": 70,
+  "depreciation": 40,
+  "disposed_book_value": 10,
+  "impairment": 5,
+  "other": -2,
+  "closing": 313,
+  "cash_capex": 64
+}

@@ -1,0 +1,12 @@
+{
+  "sales": 800,
+  "common_income": 80,
+  "assets": [
+    360,
+    440
+  ],
+  "common_equity": [
+    180,
+    220
+  ]
+}

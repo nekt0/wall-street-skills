@@ -1,0 +1,7 @@
+{
+  "base_units": 10,
+  "initial_price": 100,
+  "final_price": 400,
+  "fees_earned": 150,
+  "costs": 50
+}
