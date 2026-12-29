@@ -1,5 +1,7 @@
 # Worked examples
 
+[Back to Wall Street Skills](../README.md) · [All 100 skills](../CATALOG.md) · [Agent prompts](../docs/prompts.md)
+
 ## Six checks on Apple’s FY2024 Form 10-K
 
 [Run the six-job input](apple-fy2024.json) using the CLI from the repository root.
@@ -41,6 +43,26 @@ python wss.py prices examples/prices.csv --window 3 --periods-per-year 252 --fee
 - The trend test scores nine bars after warm-up, makes two round trips and earns about 7.39% gross or 6.96% after four fills. Buy and hold across the same nine bars earns about 9.22% after costs.
 
 The full-history statistics describe the underlying. The strategy starts later and has its own benchmark. Match the number of observations per year to your series. No rows are invented for gaps, weekends or halts. The backtest assumes exact fills with no spread or slippage.
+
+## Change a valuation
+
+Start from [the DCF input contract](../skills/dcf-valuation/SKILL.md). For a five-year forecast, save the following as `my-case.json` in the repository root. Use consistent scales, such as millions of dollars and millions of shares.
+
+```json
+{
+  "fcff": [40, 44, 49, 52, 54],
+  "wacc": 0.095,
+  "terminal_growth": 0.03,
+  "net_debt": 80,
+  "shares": 25
+}
+```
+
+```sh
+python wss.py run dcf-valuation my-case.json
+```
+
+At 9.5% WACC the result is **25.78** per share. Increasing WACC to 10.5% yields **21.85**. All inputs are hypothetical.
 
 ## One skill at a time
 

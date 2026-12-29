@@ -1,0 +1,48 @@
+name: Report a calculation error
+description: Reproduce an unexpected result or a rejected input with a small example.
+title: "[Calculation] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report is public.** Use synthetic data. Remove account numbers, private paths,
+        wallet details and keys from inputs and error messages.
+  - type: input
+    id: command
+    attributes:
+      label: Which command reproduces the problem?
+      description: Include the skill name. Use a relative path for local files.
+      placeholder: python wss.py run book-sweep sample.json
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal input
+      description: Paste a small JSON or CSV example. For a built-in demo, give its name.
+      placeholder: '{"side":"buy","prices":[99,100],"sizes":[2,3],"quantity":4,"limit":99}'
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the affected output fields or exact error message.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: Show the arithmetic or link to the method. Include units and relevant assumptions.
+      placeholder: The first ask equals the buy limit, so 2 units should fill at 99. The next ask exceeds the limit.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include your Python version, operating system and commit if available.
+      placeholder: Python 3.12 on Windows 11

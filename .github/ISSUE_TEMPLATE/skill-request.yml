@@ -1,0 +1,45 @@
+name: Propose a finance skill
+description: Describe a question, the inputs available and a result anyone can check.
+title: "[Skill] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [catalog](https://github.com/nekt0/wall-street-skills/blob/main/CATALOG.md)
+        for a similar skill. **Use invented numbers.** This issue is public.
+  - type: textarea
+    id: question
+    attributes:
+      label: What question should the skill answer?
+      description: Mention the closest existing skill and what you still need.
+      placeholder: How many months can a business cover its current cash burn?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which area fits best?
+      options:
+        - Quant Research
+        - Trading
+        - Financial Analysis
+        - Investment Banking
+        - Risk Management
+        - Portfolio Management
+        - Crypto Research
+        - Market Intelligence
+        - Unsure
+  - type: textarea
+    id: example
+    attributes:
+      label: Small worked example
+      description: Give the input fields, units and expected output. Plain English is fine.
+      placeholder: With 120 in cash and a constant net burn of 30 per month, the business has 4 months of runway.
+    validations:
+      required: true
+  - type: textarea
+    id: assumptions
+    attributes:
+      label: Assumptions and edge cases
+      description: Describe any special cases or link to a public reference for the method.
+      placeholder: If monthly burn is zero, report that cash is stable and leave the number of months undefined.
