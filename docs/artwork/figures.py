@@ -3,7 +3,7 @@
 import json
 
 from cover import PAPER
-from draw import MONO, OUT, ROOT, SERIF, label, mark, panel, run
+from draw import MONO, OUT, ROOT, SERIF, calculate, label, mark, panel, run
 
 BG, INK, GREEN, MID, RULE, ORANGE = PAPER
 
@@ -48,7 +48,7 @@ def bridge():
 
 
 def dcf():
-    sample = run("demo", "dcf-valuation")
+    sample = calculate("dcf-valuation")
     base = sample["inputs"]["wacc"] * 100
     r = sample["result"]
     keys = ["per_share_wacc_minus_100bps", "per_share", "per_share_wacc_plus_100bps"]
@@ -65,7 +65,7 @@ def dcf():
 
 
 def stress():
-    data = run("demo", "stress-test")
+    data = calculate("stress-test")
     r = data["result"]
     im, d = figure("03", "PORTFOLIO SHOCK", "P&L   /   USD")
     d.line((953, 123, 953, 432), MID, 2)

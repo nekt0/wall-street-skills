@@ -2,7 +2,7 @@
 
 # All 100 skills
 
-Pick a question. Open the skill name for its method and assumptions, or **JSON** for the exact sample input.
+Pick a question. Open the skill name for its method and assumptions, or **JSON** for the input file.
 
 | Section | Try a prompt |
 | :--- | :--- |
@@ -15,10 +15,10 @@ Pick a question. Open the skill name for its method and assumptions, or **JSON**
 | [Crypto Research](#crypto-research) (10) | [Who paid funding at each settlement?](docs/prompts.md#crypto-research) |
 | [Market Intelligence](#market-intelligence) (10) | [Which filing could I have used?](docs/prompts.md#market-intelligence) |
 
-**Run a sample** from the repository root with Python 3.10+. Replace `book-sweep` with the ID under any skill name.
+**Run a skill** from the repository root with Python 3.10+. To switch skills, replace both occurrences of `book-sweep` with the ID under a skill name. You can also supply a path to your own JSON.
 
 ```sh
-python wss.py demo book-sweep
+python wss.py run book-sweep skills/book-sweep/examples/input.json
 ```
 
 Search by keyword with `python wss.py list volatility` or inspect the inputs with `python wss.py show book-sweep`.
@@ -27,7 +27,7 @@ Search by keyword with `python wss.py list volatility` or inspect the inputs wit
 
 [↑ Index](#all-100-skills) · [Copy a prompt](docs/prompts.md#quant-research) · `python wss.py list --category quant`
 
-| Skill | Question & sample |
+| Skill | Question & input |
 | :--- | :--- |
 | [Block bootstrap for the mean](skills/bootstrap-mean/SKILL.md)<br>`bootstrap-mean` | How wide is the bootstrap interval for the mean return? · [JSON](skills/bootstrap-mean/examples/input.json) |
 | [Market-adjusted event study](skills/event-study/SKILL.md)<br>`event-study` | How did the stock perform relative to the market around an event? · [JSON](skills/event-study/examples/input.json) |
@@ -54,7 +54,7 @@ Search by keyword with `python wss.py list volatility` or inspect the inputs wit
 
 [↑ Index](#all-100-skills) · [Copy a prompt](docs/prompts.md#trading) · `python wss.py list --category trading`
 
-| Skill | Question & sample |
+| Skill | Question & input |
 | :--- | :--- |
 | [Call Auction Clearing Price](skills/auction-cross/SKILL.md)<br>`auction-cross` | Which price matches the most volume in a call auction? · [JSON](skills/auction-cross/examples/input.json) |
 | [Order Book Sweep](skills/book-sweep/SKILL.md)<br>`book-sweep` | How much of the order fills before the price limit? · [JSON](skills/book-sweep/examples/input.json) |
@@ -76,7 +76,7 @@ Search by keyword with `python wss.py list volatility` or inspect the inputs wit
 
 [↑ Index](#all-100-skills) · [Copy a prompt](docs/prompts.md#financial-analysis) · `python wss.py list --category financial`
 
-| Skill | Question & sample |
+| Skill | Question & input |
 | :--- | :--- |
 | [Balance Sheet Check](skills/balance-sheet-check/SKILL.md)<br>`balance-sheet-check` | Do assets equal liabilities plus equity within tolerance? · [JSON](skills/balance-sheet-check/examples/input.json) |
 | [Break-Even and Target Volume](skills/break-even-volume/SKILL.md)<br>`break-even-volume` | How many units cover costs or reach the profit target? · [JSON](skills/break-even-volume/examples/input.json) |
@@ -98,7 +98,7 @@ Search by keyword with `python wss.py list volatility` or inspect the inputs wit
 
 [↑ Index](#all-100-skills) · [Copy a prompt](docs/prompts.md#investment-banking) · `python wss.py list --category banking`
 
-| Skill | Question & sample |
+| Skill | Question & input |
 | :--- | :--- |
 | [Weighted Cost of Capital](skills/cost-of-capital/SKILL.md)<br>`cost-of-capital` | What do debt and equity each contribute to WACC? · [JSON](skills/cost-of-capital/examples/input.json) |
 | [Discounted Cash Flow Valuation](skills/dcf-valuation/SKILL.md)<br>`dcf-valuation` | How sensitive is value per share to a 100 bp shift in WACC? · [JSON](skills/dcf-valuation/examples/input.json) |
@@ -115,7 +115,7 @@ Search by keyword with `python wss.py list volatility` or inspect the inputs wit
 
 [↑ Index](#all-100-skills) · [Copy a prompt](docs/prompts.md#risk-management) · `python wss.py list --category risk`
 
-| Skill | Question & sample |
+| Skill | Question & input |
 | :--- | :--- |
 | [Bond duration and repricing](skills/bond-duration/SKILL.md)<br>`bond-duration` | How close is the duration estimate to exact repricing? · [JSON](skills/bond-duration/examples/input.json) |
 | [Historical expected shortfall](skills/expected-shortfall/SKILL.md)<br>`expected-shortfall` | What is the average loss in the worst fraction of outcomes? · [JSON](skills/expected-shortfall/examples/input.json) |
@@ -132,7 +132,7 @@ Search by keyword with `python wss.py list volatility` or inspect the inputs wit
 
 [↑ Index](#all-100-skills) · [Copy a prompt](docs/prompts.md#portfolio-management) · `python wss.py list --category portfolio`
 
-| Skill | Question & sample |
+| Skill | Question & input |
 | :--- | :--- |
 | [Money-weighted return on dated flows](skills/dated-irr/SKILL.md)<br>`dated-irr` | What annual return matches the dated deposits and payouts? · [JSON](skills/dated-irr/examples/input.json) |
 | [Dividend cash calendar](skills/dividend-calendar/SKILL.md)<br>`dividend-calendar` | How much dividend cash arrives each month after withholding? · [JSON](skills/dividend-calendar/examples/input.json) |
@@ -149,7 +149,7 @@ Search by keyword with `python wss.py list volatility` or inspect the inputs wit
 
 [↑ Index](#all-100-skills) · [Copy a prompt](docs/prompts.md#crypto-research) · `python wss.py list --category crypto`
 
-| Skill | Question & sample |
+| Skill | Question & input |
 | :--- | :--- |
 | [Perpetual Funding Ledger](skills/crypto-funding/SKILL.md)<br>`crypto-funding` | How did signed funding payments and fees change net P&L? · [JSON](skills/crypto-funding/examples/input.json) |
 | [Crypto Futures Term Structure](skills/crypto-futures-basis/SKILL.md)<br>`crypto-futures-basis` | How does annualized basis vary by expiry? · [JSON](skills/crypto-futures-basis/examples/input.json) |
@@ -166,7 +166,7 @@ Search by keyword with `python wss.py list volatility` or inspect the inputs wit
 
 [↑ Index](#all-100-skills) · [Copy a prompt](docs/prompts.md#market-intelligence) · `python wss.py list --category market`
 
-| Skill | Question & sample |
+| Skill | Question & input |
 | :--- | :--- |
 | [Earnings surprise decomposition](skills/earnings-surprise/SKILL.md)<br>`earnings-surprise` | Did revenue and EPS beat consensus in the same quarter? · [JSON](skills/earnings-surprise/examples/input.json) |
 | [Analyst estimate revisions](skills/estimate-revisions/SKILL.md)<br>`estimate-revisions` | How many analysts raised estimates, and did forecasts converge? · [JSON](skills/estimate-revisions/examples/input.json) |

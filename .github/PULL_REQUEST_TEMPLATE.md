@@ -4,7 +4,7 @@
 
 ## How can a reviewer check it?
 
-<!-- Show a short command and the expected result. For calculation changes, include independent arithmetic, units and assumptions. Use synthetic data only. -->
+<!-- Show a short command and the expected result. For calculation changes, include independent arithmetic, units and assumptions. Use invented values only. -->
 
 ## Checks
 

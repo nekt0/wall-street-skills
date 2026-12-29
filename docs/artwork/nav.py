@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw
 from draw import OUT, label
 
 LINKS = (
-    ("demo", "Run a demo"),
+    ("start", "Run it now"),
     ("browse", "100 skills"),
     ("claude", "Claude Code"),
     ("codex", "Codex"),

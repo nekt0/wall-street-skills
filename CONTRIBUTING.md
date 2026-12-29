@@ -2,18 +2,18 @@
 
 [Report a calculation error](https://github.com/nekt0/wall-street-skills/issues/new?template=calculation-error.yml) · [Propose a skill](https://github.com/nekt0/wall-street-skills/issues/new?template=skill-request.yml) · [Browse the catalog](CATALOG.md)
 
-A useful contribution can be as small as a three-line example that exposes a rounding error. Use synthetic data in public reports and patches. Leave out account numbers, personal file paths, keys, wallet details and private statements.
+A useful contribution can be as small as a three-line example that exposes a rounding error. Use invented values in public reports and patches. Leave out account numbers, personal file paths, keys, wallet details and private statements.
 
 ## Check a result by hand
 
 From the repository root with Python 3.10+, try the [order book example](skills/book-sweep/examples/input.json).
 
 ```sh
-python wss.py demo book-sweep
+python wss.py run book-sweep skills/book-sweep/examples/input.json
 python -I -S skills/book-sweep/scripts/run.py skills/book-sweep/examples/input.json
 ```
 
-The first command shows the inputs and result. The second runs the copied-folder entry point with site packages disabled. Its output should match the first command’s `result`.
+Both commands should return the same JSON. The second runs the standalone script with site packages disabled.
 
 | Check | Independent calculation |
 | --- | --- |
@@ -58,6 +58,6 @@ python -m unittest discover -s tests -q
 python tests/isolated.py
 ```
 
-The second command installs every skill twice in temporary Codex and Claude Code project folders. It checks the files, then compares each standalone run with its local demo. No agent account is needed.
+The second command installs every skill twice in temporary Codex and Claude Code project folders. It checks the files, then compares each standalone run with the calculator output. No agent account is needed.
 
 Open a focused pull request against `main`. Include the command you ran, the result and any checks you skipped. For a documentation change, point to the corrected example or link.

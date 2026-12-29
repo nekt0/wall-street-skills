@@ -31,7 +31,7 @@ Use a JSON array of objects with exactly two keys, `skill` and `input`. The inpu
 
 ## Price history
 
-[prices.csv](prices.csv) contains 12 fictional daily observations. Run four calculations with a three-bar window and a 10 basis point fee per side.
+[prices.csv](prices.csv) contains 12 daily price inputs. Run four calculations with a three-bar window and a 10 basis point fee per side.
 
 ```sh
 python wss.py prices examples/prices.csv --window 3 --periods-per-year 252 --fee-bps 10
@@ -62,8 +62,8 @@ Start from [the DCF input contract](../skills/dcf-valuation/SKILL.md). For a fiv
 python wss.py run dcf-valuation my-case.json
 ```
 
-At 9.5% WACC the result is **25.78** per share. Increasing WACC to 10.5% yields **21.85**. All inputs are hypothetical.
+With the inputs above, 9.5% WACC gives **25.78** per share. Increasing WACC to 10.5% yields **21.85**.
 
 ## One skill at a time
 
-Use `python wss.py show NAME` to inspect requirements and `python wss.py demo NAME` to see a working example. Change the relevant JSON values in a separate file before running `python wss.py run NAME my-case.json`. Rates and simple returns use decimal fractions unless a field explicitly says otherwise. One basis point is 0.0001.
+Use `python wss.py show NAME` to inspect requirements and `python wss.py run NAME skills/NAME/examples/input.json` to run its input file. Change the relevant JSON values in a separate file before running `python wss.py run NAME my-case.json`. Rates and simple returns use decimal fractions unless a field explicitly says otherwise. One basis point is 0.0001.

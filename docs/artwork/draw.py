@@ -65,6 +65,14 @@ def run(*args):
     return json.loads(raw)
 
 
+def calculate(skill):
+    path = ROOT / "skills" / skill / "examples" / "input.json"
+    return {
+        "inputs": json.loads(path.read_text("utf8")),
+        "result": run("run", skill, str(path)),
+    }
+
+
 def gif(frames, times, name, colors=128):
     """Use one palette across frames to prevent shimmer on the stationary type."""
     palette = frames[0].quantize(colors=colors)

@@ -1,7 +1,7 @@
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/cover-dark.gif">
-  <img src="assets/cover.gif" width="100%" alt="Wall Street Skills — 100 finance skills. The line traces the 12 fictional closes in examples/prices.csv.">
+  <img src="assets/cover.gif" width="100%" alt="Wall Street Skills — 100 finance skills. The line traces the 12 closing prices in examples/prices.csv.">
 </picture>
 </p>
 
@@ -11,28 +11,28 @@
 </p>
 
 <p align="center">
-  <a href="#run-a-demo"><img src="assets/demo.png" alt="Run a demo" width="134"></a>
+  <a href="#get-started"><img src="assets/start.png" alt="Run it now" width="134"></a>
   <a href="CATALOG.md"><img src="assets/browse.png" alt="Browse all 100 skills" width="134"></a>
   <a href="#install-for-claude-code"><img src="assets/claude.png" alt="Install for Claude Code" width="134"></a>
   <a href="#install-for-codex"><img src="assets/codex.png" alt="Install for Codex" width="134"></a>
 </p>
 
 <picture>
-  <source media="(max-width: 600px)" srcset="assets/order-small.gif">
-  <img src="assets/order.gif" width="100%" alt="Visualized book-sweep output. A limit of 99.25 fills 100 of 150 units at an average price of 99.12.">
+  <source media="(max-width: 600px)" srcset="assets/sweep-small.gif">
+  <img src="assets/sweep.gif" width="100%" alt="Visualized book-sweep output. A limit of 99.25 fills 100 of 150 units at an average price of 99.12.">
 </picture>
 
 ```sh
-python wss.py demo book-sweep
+python wss.py run book-sweep skills/book-sweep/examples/input.json
 ```
 
-[Sample JSON](skills/book-sweep/examples/input.json) · [Calculation](skills/book-sweep/SKILL.md) · [First run](#run-a-demo)
+[Order data](skills/book-sweep/examples/input.json) · [Calculation](skills/book-sweep/SKILL.md) · [Run it locally](#get-started)
 
-**Why did 50 units go unfilled?** The buy order takes 40 at 99.00 and 60 at 99.20. The next seller wants 99.50, above the 99.25 limit. The animation visualizes the script's JSON output on a synthetic order book.
+**Why did 50 units go unfilled?** The buy order takes 40 at 99.00 and 60 at 99.20. The next seller wants 99.50, above the 99.25 limit. Set the limit to 99.50 in the [order file](skills/book-sweep/examples/input.json) and rerun. All 150 units now fit within the limit.
 
-[![Verify finance skills](https://github.com/nekt0/wall-street-skills/actions/workflows/test.yml/badge.svg)](https://github.com/nekt0/wall-street-skills/actions/workflows/test.yml) &nbsp; **Python 3.10+** &nbsp; · &nbsp; [Worked examples](#three-worked-examples) &nbsp; · &nbsp; [Use a CSV](#one-csv-four-checks) &nbsp; · &nbsp; [Agent prompts](docs/prompts.md)
+[![Verify finance skills](https://github.com/nekt0/wall-street-skills/actions/workflows/test.yml/badge.svg)](https://github.com/nekt0/wall-street-skills/actions/workflows/test.yml) &nbsp; **Python 3.10+** &nbsp; · &nbsp; [Case studies](#three-financial-questions) &nbsp; · &nbsp; [Use a CSV](#one-csv-four-checks) &nbsp; · &nbsp; [Agent prompts](docs/prompts.md)
 
-## Run a demo
+## Get started
 
 Start with [Python 3.10 or later](https://www.python.org/downloads/). The CLI uses only the standard library and runs independently of any AI client.
 
@@ -48,13 +48,13 @@ cd wall-street-skills
 **macOS or Linux**
 
 ```sh
-python3 wss.py demo book-sweep
+python3 wss.py run book-sweep skills/book-sweep/examples/input.json
 ```
 
 **Windows**
 
 ```powershell
-py -3 wss.py demo book-sweep
+py -3 wss.py run book-sweep skills/book-sweep/examples/input.json
 ```
 
 Expect `filled = 100`, `unfilled = 50` and `average = 99.12`. In the commands below, use the same Python launcher in place of `python`.
@@ -62,7 +62,7 @@ Expect `filled = 100`, `unfilled = 50` and `average = 99.12`. In the commands be
 <details>
 <summary><strong>Try a different limit with one line of JSON</strong></summary>
 
-Raise the limit to 99.50. The remaining 50 units now fill at the third level. This command uses standard input and leaves the sample unchanged.
+Raise the limit to 99.50. The remaining 50 units now fill at the third level. This command uses standard input and leaves the file unchanged.
 
 ```sh
 echo '{"side":"buy","prices":[99,99.2,99.5],"sizes":[40,60,100],"quantity":150,"limit":99.5}' | python wss.py run book-sweep -
@@ -124,14 +124,14 @@ python wss.py install codex --all --project ../my-project
 Open the destination project in a new [Codex](https://learn.chatgpt.com/docs/build-skills) session with `book-sweep` installed.
 
 ```text
-Use $book-sweep. Run the included example, then reduce the limit to 99.10
+Use $book-sweep. Run examples/input.json, then reduce the limit to 99.10
 via stdin. Compare filled quantity, average price and unfilled quantity.
 Keep the original JSON intact.
 ```
 
 **[Copy a prompt for any of the eight disciplines →](docs/prompts.md)** Each example includes both clients, the input file and an answer you can use to check the result.
 
-## Three worked examples
+## Three financial questions
 
 ### What carried Apple's sales growth?
 
@@ -149,10 +149,10 @@ Apple reported 52 weeks in FY2024 and 53 in FY2023. This comparison uses reporte
 
 ### How much does one percentage point matter?
 
-![Discounted cash flow sensitivity at three rates with identical hypothetical cash flows.](assets/dcf.png)
+![Discounted cash flow sensitivity at three rates with the same cash flows.](assets/dcf.png)
 
 ```sh
-python wss.py demo dcf-valuation
+python wss.py run dcf-valuation skills/dcf-valuation/examples/input.json
 ```
 
 | Discount rate | Value per share | Change from base |
@@ -161,7 +161,7 @@ python wss.py demo dcf-valuation
 | **10%** | **20.00** | **0.00** |
 | 11% | 17.80 | −2.20 |
 
-In this hypothetical business, the terminal period accounts for **83.3%** of enterprise value at the base rate. Small changes to the discount rate affect many years of cash flow.
+The terminal period accounts for **83.3%** of enterprise value at the base rate. Small changes to the discount rate affect many years of cash flow.
 
 [Input](skills/dcf-valuation/examples/input.json) · [Method](skills/dcf-valuation/SKILL.md) · [Try a five-year forecast](examples/README.md#change-a-valuation)
 
@@ -170,22 +170,22 @@ In this hypothetical business, the terminal period accounts for **83.3%** of ent
 ![Three positions contribute minus $500, plus $200 and plus $60. Combined loss is $240.](assets/stress.png)
 
 ```sh
-python wss.py demo stress-test
+python wss.py run stress-test skills/stress-test/examples/input.json
 ```
 
-The $2,000 short has negative exposure. A 10% drop in its price adds $200. The other long adds $60, offsetting $260 of the first position's loss. Hypothetical equity falls from $10,000 to **$9,760** (−2.4%).
+The $2,000 short has negative exposure. A 10% drop in its price adds $200. The other long adds $60, offsetting $260 of the first position's loss. Portfolio equity falls from $10,000 to **$9,760** (−2.4%).
 
 [Input](skills/stress-test/examples/input.json) · [Shock attribution](skills/stress-test/SKILL.md)
 
 ## One CSV, four checks
 
-![Synthetic nine-bar comparison after fees. Trend earns 6.96% and buy and hold earns 9.22%.](assets/prices.png)
+![Nine-bar comparison after fees. Trend earns 6.96% and buy and hold earns 9.22%.](assets/prices.png)
 
 ```sh
 python wss.py prices examples/prices.csv --window 3 --periods-per-year 252 --fee-bps 10
 ```
 
-The [12 fictional bars](examples/prices.csv) cover four questions. The first three bars warm up the moving average. Both strategies use the same **nine** scored bars and pay 10 basis points on each entry and exit.
+Run this on your own prices by replacing [prices.csv](examples/prices.csv). The first three bars warm up the moving average. Both strategies use the same **nine** scored bars and pay 10 basis points on each entry and exit.
 
 | Check | Result |
 | --- | --- |
@@ -225,7 +225,7 @@ The installer checks the whole selection before copying, skips identical folders
 <details>
 <summary><strong>Do I need an account, API keys or a data subscription?</strong></summary>
 
-The calculators run offline on your files. Each skill includes synthetic data. The Apple walkthrough uses historical filing figures. The collection has no live quote feed or broker connection and cannot place orders. Check [methods and sources](SOURCES.md) before relying on any output.
+The calculators run offline on your files. Each skill ships with an editable input file. The Apple figures come from its historical 10-K. The order book and CSV use fixed inputs for calculation, independent of market feeds. The collection has no live quote feed or broker connection and cannot place orders. Check [methods and sources](SOURCES.md) before relying on any output.
 
 </details>
 
@@ -239,7 +239,7 @@ The Python calculators read local data and print JSON. If you use a hosted agent
 <details>
 <summary><strong>Do backtests include all costs?</strong></summary>
 
-The CSV example applies the supplied fee to each fill and assumes exact fills at modeled prices. Spreads, slippage, taxes and market impact can change the outcome. Historical and simulated results depend on their assumptions. Use these examples for education. They do not constitute investment advice.
+The CSV example applies the supplied fee to each fill and assumes exact fills at modeled prices. Spreads, slippage, taxes and market impact can change the outcome. These calculations depend on your assumptions and do not constitute investment advice.
 
 </details>
 
@@ -250,7 +250,7 @@ python -m unittest discover -s tests -q
 python tests/isolated.py
 ```
 
-The first suite checks known answers, changed inputs, invalid data and financial identities. The second installs each skill into two temporary project layouts and runs all **200 examples** in isolated Python processes without calling a model.
+The first suite checks known answers, changed inputs, invalid data and financial identities. The second installs each skill into two temporary project layouts and runs all **200 checks** in isolated Python processes without calling a model.
 
 [Contributing guide](CONTRIBUTING.md) · [Report a calculation error](https://github.com/nekt0/wall-street-skills/issues/new?template=calculation-error.yml) · [Propose a skill](https://github.com/nekt0/wall-street-skills/issues/new?template=skill-request.yml) · [Rebuild the graphics](docs/artwork/README.md)
 
@@ -262,4 +262,4 @@ The first suite checks known answers, changed inputs, invalid data and financial
 
 [Claude Code](#install-for-claude-code) runs project skills from `.claude/skills/`. [Codex](#install-for-codex) runs them from `.agents/skills/` and assisted with development and testing.
 
-<a href="https://x.com/Nekt_0"><img src="assets/follow.png" width="134" alt="Follow @Nekt_0 on X"></a> &nbsp; [Back to the demo ↑](#run-a-demo)
+<a href="https://x.com/Nekt_0"><img src="assets/follow.png" width="134" alt="Follow @Nekt_0 on X"></a> &nbsp; [Get started ↑](#get-started)

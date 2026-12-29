@@ -2,7 +2,7 @@
 
 # Eight questions to ask your agent
 
-Each prompt uses a synthetic input that ships with its skill. Pick your client, paste one block into a new project session, then expand the answer to check the math.
+Each prompt starts with the JSON file in its skill folder. Pick your client, paste one block into a new project session, then expand the answer to check the math.
 
 | Question | Skill |
 | :--- | :--- |
@@ -33,13 +33,13 @@ python wss.py install codex point-in-time-join --project ../my-project
 
 Open the destination project in your client. Use Python 3.10 or later and allow the local script to run. Paths in the prompts are relative to the installed skill folder. The calculations need no API keys. Your agent may send prompts and files to its provider.
 
-**Python only** · Run `python wss.py demo point-in-time-join` in this checkout to see the unmodified case. On Windows, you can use `py -3` in place of `python`.
+**Python only** · Run `python wss.py run point-in-time-join skills/point-in-time-join/examples/input.json` in this checkout to see the unmodified case. On Windows, you can use `py -3` in place of `python`.
 
 ## Quant Research
 
 **Can a release timestamp leak into a backtest?**
 
-[point-in-time-join](../skills/point-in-time-join/SKILL.md) · [Sample JSON](../skills/point-in-time-join/examples/input.json) · [More in this section](../CATALOG.md#quant-research)
+[point-in-time-join](../skills/point-in-time-join/SKILL.md) · [Input JSON](../skills/point-in-time-join/examples/input.json) · [More in this section](../CATALOG.md#quant-research)
 
 **Claude Code**
 
@@ -72,7 +72,7 @@ At time **5**, the release stamped 5 is still ineligible. The previous reading i
 
 **Can a daily bar tell us which exit fired first?**
 
-[bracket-replay](../skills/bracket-replay/SKILL.md) · [Sample JSON](../skills/bracket-replay/examples/input.json) · [More in this section](../CATALOG.md#trading)
+[bracket-replay](../skills/bracket-replay/SKILL.md) · [Input JSON](../skills/bracket-replay/examples/input.json) · [More in this section](../CATALOG.md#trading)
 
 **Claude Code**
 
@@ -105,7 +105,7 @@ Bar **2** opens at 103, then spans both 95 and 110. Either **−5%** or **+10%**
 
 **Did higher earnings explain the entire EPS gain?**
 
-[eps-bridge](../skills/eps-bridge/SKILL.md) · [Sample JSON](../skills/eps-bridge/examples/input.json) · [More in this section](../CATALOG.md#financial-analysis)
+[eps-bridge](../skills/eps-bridge/SKILL.md) · [Input JSON](../skills/eps-bridge/examples/input.json) · [More in this section](../CATALOG.md#financial-analysis)
 
 **Claude Code**
 
@@ -138,7 +138,7 @@ Basic EPS rises from **2.00 to 2.40**. Higher earnings add **0.16** (40%) and fe
 
 **What happens if the buyer captures no synergies?**
 
-[merger-accretion](../skills/merger-accretion/SKILL.md) · [Sample JSON](../skills/merger-accretion/examples/input.json) · [More in this section](../CATALOG.md#investment-banking)
+[merger-accretion](../skills/merger-accretion/SKILL.md) · [Input JSON](../skills/merger-accretion/examples/input.json) · [More in this section](../CATALOG.md#investment-banking)
 
 **Claude Code**
 
@@ -171,7 +171,7 @@ Standalone EPS is **2.00**. The deal raises EPS to **2.09** (+4.55%) in the base
 
 **How can a tail include half an observation?**
 
-[expected-shortfall](../skills/expected-shortfall/SKILL.md) · [Sample JSON](../skills/expected-shortfall/examples/input.json) · [More in this section](../CATALOG.md#risk-management)
+[expected-shortfall](../skills/expected-shortfall/SKILL.md) · [Input JSON](../skills/expected-shortfall/examples/input.json) · [More in this section](../CATALOG.md#risk-management)
 
 **Claude Code**
 
@@ -204,7 +204,7 @@ At 70% confidence, the tail contains 1.5 observations. The mean loss is **800**,
 
 **Which part of the active return came from stock selection?**
 
-[performance-attribution](../skills/performance-attribution/SKILL.md) · [Sample JSON](../skills/performance-attribution/examples/input.json) · [More in this section](../CATALOG.md#portfolio-management)
+[performance-attribution](../skills/performance-attribution/SKILL.md) · [Input JSON](../skills/performance-attribution/examples/input.json) · [More in this section](../CATALOG.md#portfolio-management)
 
 **Claude Code**
 
@@ -237,7 +237,7 @@ The portfolio earns **8.8%** and the benchmark **7.5%**. Allocation adds **50 bp
 
 **Why did a long and a short both receive funding?**
 
-[crypto-funding](../skills/crypto-funding/SKILL.md) · [Sample JSON](../skills/crypto-funding/examples/input.json) · [More in this section](../CATALOG.md#crypto-research)
+[crypto-funding](../skills/crypto-funding/SKILL.md) · [Input JSON](../skills/crypto-funding/examples/input.json) · [More in this section](../CATALOG.md#crypto-research)
 
 **Claude Code**
 
@@ -270,7 +270,7 @@ The account pays **0.20**, then receives **0.42** on a long at a negative rate a
 
 **What could the analyst have known before the amendment?**
 
-[sec-facts](../skills/sec-facts/SKILL.md) · [Sample JSON](../skills/sec-facts/examples/input.json) · [More in this section](../CATALOG.md#market-intelligence)
+[sec-facts](../skills/sec-facts/SKILL.md) · [Input JSON](../skills/sec-facts/examples/input.json) · [More in this section](../CATALOG.md#market-intelligence)
 
 **Claude Code**
 
@@ -293,7 +293,7 @@ and value for each cutoff. Flag missing accession numbers. Stay offline.
 <details>
 <summary>Check the calculation</summary>
 
-On March 1, 2025, the latest eligible FY2024 Revenue observation is **800 USD** from the February 10 Form 10-K. The April 1 Form 10-K/A changes the value to **830 USD**. Both synthetic rows omit accession numbers. Filing dates alone give no intraday timing.
+On March 1, 2025, the latest eligible FY2024 Revenue observation is **800 USD** from the February 10 Form 10-K. The April 1 Form 10-K/A changes the value to **830 USD**. Both input rows omit accession numbers. Filing dates alone give no intraday timing.
 
 </details>
 

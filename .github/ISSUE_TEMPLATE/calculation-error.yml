@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **This report is public.** Use synthetic data. Remove account numbers, private paths,
+        **This report is public.** Use invented values. Remove account numbers, private paths,
         wallet details and keys from inputs and error messages.
   - type: input
     id: command
@@ -19,7 +19,7 @@ body:
     id: sample
     attributes:
       label: Minimal input
-      description: Paste a small JSON or CSV example. For a built-in demo, give its name.
+      description: Paste a small JSON or CSV example. For a bundled input file, give its path.
       placeholder: '{"side":"buy","prices":[99,100],"sizes":[2,3],"quantity":4,"limit":99}'
       render: text
     validations:

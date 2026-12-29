@@ -1,10 +1,10 @@
-"""Replay the order math from wss.py. All inputs are synthetic."""
+"""Animate the fills calculated from the book-sweep input file."""
 
 from math import cos, pi
 
 from PIL import Image
 
-from draw import MONO, OUT, label, mark, panel, run
+from draw import MONO, OUT, calculate, label, mark, panel
 
 DARK = "#0b211e"
 TEXT = "#fffae9"
@@ -34,7 +34,7 @@ def render(t, sample, small=False):
         im, d = panel(900, 616, DARK)
         mark(d, 37, 34, 48, MINT)
         label(d, 112, 48, "BOOK SWEEP", 31, TEXT, MONO)
-        label(d, 865, 48, "SYNTHETIC", 30, MUTED, MONO, "rm")
+        label(d, 865, 48, "LIMIT BUY", 30, MUTED, MONO, "rm")
         d.line((36, 92, 865, 92), GRID, 3)
         label(d, 36, 144, f"Buy {quantity} units", 49, TEXT, 630)
         label(d, 865, 144, f"Limit {limit:.2f}", 42, GOLD, MONO, "rm")
@@ -75,7 +75,7 @@ def render(t, sample, small=False):
     im, d = panel(1440, 558, DARK)
     mark(d, 49, 40, 54, MINT)
     label(d, 129, 57, "BOOK SWEEP", 32, TEXT, MONO, spacing=2)
-    label(d, 1390, 57, "SYNTHETIC  /  LEVEL II", 28, MUTED, MONO, "rm")
+    label(d, 1390, 57, "LIMIT BUY  /  3 ASK LEVELS", 28, MUTED, MONO, "rm")
     d.line((49, 104, 1390, 104), GRID, 2)
     label(d, 48, 165, f"Buy {quantity} units", 51, TEXT, 650)
     label(d, 813, 165, f"Limit  {limit:.2f}", 40, GOLD, MONO, "rm")
@@ -121,7 +121,7 @@ def render(t, sample, small=False):
 
 
 def make(small=False):
-    data = run("demo", "book-sweep")
+    data = calculate("book-sweep")
     assert data["result"]["average"] == 99.12
     # Hold the initial quote, then let both levels trade. Pause on the partial fill.
     frames = [render(i / 20, data, small) for i in range(95)]
@@ -130,7 +130,7 @@ def make(small=False):
     frames += [Image.blend(frames[-1], first, ease(i / 10)) for i in range(1, 10)]
     indexed = [im.quantize(palette=palette, dither=Image.Dither.NONE) for im in frames]
     indexed[0].save(
-        OUT / ("order-small.gif" if small else "order.gif"),
+        OUT / ("sweep-small.gif" if small else "sweep.gif"),
         save_all=True,
         append_images=indexed[1:],
         duration=[50] * 94 + [3030] + [50] * 9,
