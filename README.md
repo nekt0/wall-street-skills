@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <a href="#run-a-demo"><img src="assets/demo.png" alt="Run a demo" width="145"></a>
-  <a href="CATALOG.md"><img src="assets/browse.png" alt="Browse all 100 skills" width="145"></a>
-  <a href="#install-for-claude-code"><img src="assets/claude.png" alt="Install for Claude Code" width="145"></a>
-  <a href="#install-for-codex"><img src="assets/codex.png" alt="Install for Codex" width="145"></a>
+  <a href="#run-a-demo"><img src="assets/demo.png" alt="Run a demo" width="134"></a>
+  <a href="CATALOG.md"><img src="assets/browse.png" alt="Browse all 100 skills" width="134"></a>
+  <a href="#install-for-claude-code"><img src="assets/claude.png" alt="Install for Claude Code" width="134"></a>
+  <a href="#install-for-codex"><img src="assets/codex.png" alt="Install for Codex" width="134"></a>
 </p>
 
 <picture>
@@ -36,7 +36,7 @@ python wss.py demo book-sweep
 
 Start with [Python 3.10 or later](https://www.python.org/downloads/). The CLI uses only the standard library and runs independently of any AI client.
 
-<a href="https://github.com/nekt0/wall-street-skills/archive/refs/heads/main.zip"><img src="assets/zip.png" width="145" alt="Download ZIP"></a>
+<a href="https://github.com/nekt0/wall-street-skills/archive/refs/heads/main.zip"><img src="assets/zip.png" width="134" alt="Download ZIP"></a>
 
 Extract the archive and open a terminal in the folder containing `wss.py`. Or clone the repository with Git.
 
@@ -74,16 +74,16 @@ The new average is about **99.25**. You paid more per unit to complete the order
 
 ## Choose your job
 
-| Discipline | Skills | Start with a question |
-| :--- | ---: | :--- |
-| [Quant research](CATALOG.md#quant-research) | 20 | [Did a release leak into my backtest?](skills/point-in-time-join/SKILL.md) · [Rank IC](skills/rank-ic/SKILL.md) |
-| [Trading](CATALOG.md#trading) | 15 | [Did I beat VWAP?](skills/execution-vwap/SKILL.md) · [Fill costs](skills/implementation-shortfall/SKILL.md) |
-| [Financial analysis](CATALOG.md#financial-analysis) | 15 | [What drove EPS growth?](skills/eps-bridge/SKILL.md) · [Earnings quality](skills/earnings-quality/SKILL.md) |
-| [Investment banking](CATALOG.md#investment-banking) | 10 | [Will the deal dilute EPS?](skills/merger-accretion/SKILL.md) · [DCF](skills/dcf-valuation/SKILL.md) |
-| [Risk management](CATALOG.md#risk-management) | 10 | [Which position loses most?](skills/stress-test/SKILL.md) · [Expected shortfall](skills/expected-shortfall/SKILL.md) |
-| [Portfolio management](CATALOG.md#portfolio-management) | 10 | [Which holding drives risk?](skills/risk-contribution/SKILL.md) · [Rebalance](skills/rebalance-plan/SKILL.md) |
-| [Crypto research](CATALOG.md#crypto-research) | 10 | [Who paid funding?](skills/crypto-funding/SKILL.md) · [Token unlocks](skills/crypto-token-unlocks/SKILL.md) |
-| [Market intelligence](CATALOG.md#market-intelligence) | 10 | [What changed between filings?](skills/filing-diff/SKILL.md) · [SEC facts](skills/sec-facts/SKILL.md) |
+| Discipline | Start with a question |
+| :--- | :--- |
+| [Quant research](CATALOG.md#quant-research) (20) | [Did a release leak into my backtest?](skills/point-in-time-join/SKILL.md) · [Rank IC](skills/rank-ic/SKILL.md) |
+| [Trading](CATALOG.md#trading) (15) | [Did I beat VWAP?](skills/execution-vwap/SKILL.md) · [Fill costs](skills/implementation-shortfall/SKILL.md) |
+| [Financial analysis](CATALOG.md#financial-analysis) (15) | [What drove EPS growth?](skills/eps-bridge/SKILL.md) · [Earnings quality](skills/earnings-quality/SKILL.md) |
+| [Investment banking](CATALOG.md#investment-banking) (10) | [Will the deal dilute EPS?](skills/merger-accretion/SKILL.md) · [DCF](skills/dcf-valuation/SKILL.md) |
+| [Risk management](CATALOG.md#risk-management) (10) | [Which position loses most?](skills/stress-test/SKILL.md) · [Expected shortfall](skills/expected-shortfall/SKILL.md) |
+| [Portfolio management](CATALOG.md#portfolio-management) (10) | [Which holding drives risk?](skills/risk-contribution/SKILL.md) · [Rebalance](skills/rebalance-plan/SKILL.md) |
+| [Crypto research](CATALOG.md#crypto-research) (10) | [Who paid funding?](skills/crypto-funding/SKILL.md) · [Token unlocks](skills/crypto-token-unlocks/SKILL.md) |
+| [Market intelligence](CATALOG.md#market-intelligence) (10) | [What changed between filings?](skills/filing-diff/SKILL.md) · [SEC facts](skills/sec-facts/SKILL.md) |
 
 [Browse all 100 skills →](CATALOG.md) &nbsp; Each entry includes a guide, standalone calculator and JSON input.
 
@@ -262,4 +262,4 @@ The first suite checks known answers, changed inputs, invalid data and financial
 
 [Claude Code](#install-for-claude-code) runs project skills from `.claude/skills/`. [Codex](#install-for-codex) runs them from `.agents/skills/` and assisted with development and testing.
 
-<a href="https://x.com/Nekt_0"><img src="assets/follow.png" width="145" alt="Follow @Nekt_0 on X"></a> &nbsp; [Back to the demo ↑](#run-a-demo)
+<a href="https://x.com/Nekt_0"><img src="assets/follow.png" width="134" alt="Follow @Nekt_0 on X"></a> &nbsp; [Back to the demo ↑](#run-a-demo)
